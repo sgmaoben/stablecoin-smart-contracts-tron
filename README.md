@@ -78,16 +78,6 @@ npm run flatten:all
 npm run verify:prod
 ```
 
-## 📚 Documentation
-
-- **[QUICK_START.md](./QUICK_START.md)** - 5-minute quick start guide
-- **[FLATTEN_GUIDE.md](./FLATTEN_GUIDE.md)** - Contract flattening guide
-- **[VERIFICATION_GUIDE.md](./VERIFICATION_GUIDE.md)** - Manual verification guide
-- **[MANUAL_VERIFICATION.md](./MANUAL_VERIFICATION.md)** - Detailed verification tutorial
-- **[FIXES_AND_SECURITY.md](./FIXES_AND_SECURITY.md)** - Security guidelines
-- **[DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)** - Pre-deployment checklist
-- **[Tron Documentation](https://developers.tron.network/)** - Official Tron docs
-
 ## 🔑 Key Features
 
 - ✅ **Upgradeable**: EIP-1967 Transparent Proxy pattern
