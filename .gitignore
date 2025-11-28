@@ -15,10 +15,14 @@ docs/
 .env
 node_modules/
 
-./DEPOLYMENT_CHECKLIST.md
-./FIXS_AND_SECURITY.md
+# Deployment and security documentation
+DEPLOYMENT_CHECKLIST.md
+FIXES_AND_SECURITY.md
 
+# IDE and editor files
 .vscode/
 .claude/
 .idea/
+
+# Contract verification files
 verify/
