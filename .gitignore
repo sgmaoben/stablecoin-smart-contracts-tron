@@ -27,6 +27,7 @@ FIXES_AND_SECURITY.md
 # Contract verification files
 verify/
 verify-temp/
+verify-flattened/
 
 # Deployment addresses (may contain sensitive info)
 deployments/

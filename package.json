@@ -17,7 +17,9 @@
     "verify": "node scripts/verify.js",
     "verify:nile": "node scripts/verify.js nile",
     "verify:shasta": "node scripts/verify.js shasta",
-    "verify:prod": "node scripts/verify.js mainnet"
+    "verify:prod": "node scripts/verify.js mainnet",
+    "flatten": "node scripts/flatten.js",
+    "flatten:all": "./scripts/flatten-all.sh"
   },
   "keywords": [
     "tron",
@@ -38,7 +40,11 @@
     "tronweb": "^6.0.4"
   },
   "devDependencies": {
-    "tronbox": "^4.0.2"
+    "@openzeppelin/upgrades-core": "^1.44.2",
+    "hardhat": "^3.0.16",
+    "sol-merger": "^4.4.2",
+    "tronbox": "^4.0.2",
+    "truffle-flattener": "^1.6.0"
   },
   "engines": {
     "node": ">=16.0.0",

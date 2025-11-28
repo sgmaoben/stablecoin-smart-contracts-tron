@@ -23,19 +23,12 @@ const TRONSCAN_URLS = {
  * Flatten contract source code (merge all imports)
  */
 function flattenContract(contractName) {
-  const contractPath = path.join(__dirname, '../contracts', `${contractName}.sol`);
+  const { SolidityFlattener } = require('./flatten.js');
 
-  if (!fs.existsSync(contractPath)) {
-    throw new Error(`Contract file not found: ${contractPath}`);
-  }
+  const flattener = new SolidityFlattener();
+  const flattenedCode = flattener.flatten(`${contractName}.sol`);
 
-  let source = fs.readFileSync(contractPath, 'utf8');
-
-  // Remove import statements for OpenZeppelin (they need to be manually flattened)
-  // For now, just return the source as-is
-  // TODO: Implement proper flattening logic
-
-  return source;
+  return flattenedCode;
 }
 
 /**
@@ -100,29 +93,28 @@ function generateVerificationGuide(network, contractAddress, contractName) {
   console.log(`${'─'.repeat(70)}\n`);
 
   // Save flattened source to a file
-  const contractsDir = path.join(__dirname, '../contracts');
-  const verifyDir = path.join(__dirname, '../verify-temp');
+  const verifyDir = path.join(__dirname, '../verify-flattened');
 
   if (!fs.existsSync(verifyDir)) {
     fs.mkdirSync(verifyDir, { recursive: true });
   }
 
-  const outputFile = path.join(verifyDir, `${contractName}_flattened.sol`);
+  const outputFile = path.join(verifyDir, `${contractName}_flat.sol`);
 
   try {
     const source = flattenContract(contractName);
     fs.writeFileSync(outputFile, source);
 
-    console.log(`✅ Contract source code saved to:`);
+    console.log(`✅ Flattened contract source code saved to:`);
     console.log(`   ${outputFile}\n`);
-    console.log(`⚠️  IMPORTANT: This file contains imports that need to be flattened!`);
-    console.log(`\nOption 1: Use Remix IDE Flattener`);
-    console.log(`  1. Open Remix: https://remix.ethereum.org/`);
-    console.log(`  2. Upload your contract file`);
-    console.log(`  3. Right-click on file → "Flatten"`);
-    console.log(`  4. Copy the flattened code`);
-    console.log(`\nOption 2: Copy source code manually`);
-    console.log(`  Copy the content of: ${outputFile}\n`);
+    console.log(`📋 All imports have been resolved and merged!`);
+    console.log(`\nHow to use:`);
+    console.log(`  1. Open the file and copy its content`);
+    console.log(`  2. Paste into TronScan verification form`);
+    console.log(`\nQuick copy commands:`);
+    console.log(`  macOS:   pbcopy < ${outputFile}`);
+    console.log(`  Linux:   cat ${outputFile} | xclip -selection clipboard`);
+    console.log(`  Windows: type ${outputFile} | clip\n`);
 
   } catch (error) {
     console.error(`❌ Error reading contract: ${error.message}\n`);
@@ -210,27 +202,35 @@ function verifyDeployment(network) {
  * Generate flattened source for manual verification
  */
 function generateFlattenedSource(contractName) {
-  console.log(`\n📝 Generating flattened source for ${contractName}...\n`);
+  console.log(`\n📝 Flattening ${contractName}...\n`);
 
-  const verifyDir = path.join(__dirname, '../verify-temp');
+  const verifyDir = path.join(__dirname, '../verify-flattened');
   if (!fs.existsSync(verifyDir)) {
     fs.mkdirSync(verifyDir, { recursive: true });
   }
 
-  const outputFile = path.join(verifyDir, `${contractName}_flattened.sol`);
+  const outputFile = path.join(verifyDir, `${contractName}_flat.sol`);
 
   try {
     const source = flattenContract(contractName);
     fs.writeFileSync(outputFile, source);
 
-    console.log(`✅ Source code saved to: ${outputFile}`);
-    console.log(`\n⚠️  Next steps:`);
-    console.log(`1. Use Remix Flattener or similar tool to flatten imports`);
-    console.log(`2. Manually verify on TronScan`);
-    console.log(`\n🔗 Remix IDE: https://remix.ethereum.org/\n`);
+    console.log(`✅ Flattened source code saved to: ${outputFile}`);
+    console.log(`📋 File size: ${(source.length / 1024).toFixed(2)} KB`);
+    console.log(`📋 Lines: ${source.split('\n').length}`);
+    console.log(`\n📝 Next steps:`);
+    console.log(`1. Copy the flattened file content`);
+    console.log(`2. Paste into TronScan verification form`);
+    console.log(`\nQuick copy:`);
+    console.log(`  pbcopy < ${outputFile}  # macOS`);
+    console.log(`  cat ${outputFile} | xclip -selection clipboard  # Linux`);
+    console.log(`  type ${outputFile} | clip  # Windows\n`);
 
   } catch (error) {
     console.error(`❌ Error: ${error.message}\n`);
+    if (error.stack) {
+      console.error(error.stack);
+    }
   }
 }
 

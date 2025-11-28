@@ -50,28 +50,41 @@ npm run deploy:nile
 npm run deploy:shasta
 ```
 
-### 6. Verify Contracts
+### 6. Flatten Contracts for Verification
 
 ```sh
-# Automatically verify all deployed contracts
-npm run verify:nile
+# Flatten all contracts (merges all imports)
+npm run flatten:all
 
-# Or verify individual contract
-node scripts/verify.js nile <address> <contract-name>
+# Or flatten individual contract
+npm run flatten Stablecoin
 ```
 
-### 7. Deploy to Mainnet (⚠️ Use with Caution)
+### 7. Verify on TronScan
+
+```sh
+# Generate verification guide with flattened sources
+npm run verify:nile
+
+# Flattened files are saved to: verify-flattened/
+# Copy and paste into TronScan verification form
+```
+
+### 8. Deploy to Mainnet (⚠️ Use with Caution)
 
 ```sh
 npm run deploy:prod
+npm run flatten:all
 npm run verify:prod
 ```
 
 ## 📚 Documentation
 
 - **[QUICK_START.md](./QUICK_START.md)** - 5-minute quick start guide
-- **[VERIFICATION_GUIDE.md](./VERIFICATION_GUIDE.md)** - Detailed contract verification guide
-- **[FIXES_AND_SECURITY.md](./FIXES_AND_SECURITY.md)** - Complete list of fixes and security guidelines
+- **[FLATTEN_GUIDE.md](./FLATTEN_GUIDE.md)** - Contract flattening guide
+- **[VERIFICATION_GUIDE.md](./VERIFICATION_GUIDE.md)** - Manual verification guide
+- **[MANUAL_VERIFICATION.md](./MANUAL_VERIFICATION.md)** - Detailed verification tutorial
+- **[FIXES_AND_SECURITY.md](./FIXES_AND_SECURITY.md)** - Security guidelines
 - **[DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)** - Pre-deployment checklist
 - **[Tron Documentation](https://developers.tron.network/)** - Official Tron docs
 
