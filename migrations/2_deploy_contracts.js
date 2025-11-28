@@ -14,7 +14,7 @@ module.exports = async function (deployer, network, accounts) {
   //    For demonstration, we hardcode it here. 
   //    In production or CI, you can read from an env var: process.env.PRIVATE_KEY
   // --------------------------------------------------------------------------
-  console.log("Network:", deployer.networks);
+  console.log("Network:", network);
   const localTronWeb = new TronWeb({
     fullHost: tronboxConfig.networks[network].fullHost,
     privateKey: tronboxConfig.networks[network].privateKey,
@@ -66,8 +66,28 @@ module.exports = async function (deployer, network, accounts) {
   // await proxiedV1.setAutoMintMaxLimit(web3.utils.toSun(1000000)); // 1M tokens
   // console.log("Set autoMintMaxLimit to 1M tokens");
 
+  // --------------------------------------------------------------------------
+  // F) Save deployment addresses
+  // --------------------------------------------------------------------------
+  const { saveDeployment } = require('../scripts/save-deployment.js');
+  const deploymentFile = saveDeployment(network, {
+    proxyAdmin: proxyAdmin.address,
+    implementation: implV1.address,
+    proxy: proxy.address,
+    deployer: deployerBase58
+  });
 
-  // F) Deploy ImplementationV2 --> Uncomment when a new implementation is needed
+  console.log('\n✅ Deployment completed!');
+  console.log('\n📝 Next steps:');
+  console.log('1. Verify contracts on TronScan:');
+  console.log(`   npm run verify ${network}`);
+  console.log('');
+  console.log('2. Or verify manually:');
+  console.log(`   node scripts/verify.js ${network} ${proxyAdmin.address} ProxyAdmin`);
+  console.log(`   node scripts/verify.js ${network} ${implV1.address} Stablecoin`);
+  console.log(`   node scripts/verify.js ${network} ${proxy.address} TransparentUpgradeableProxy`);
+
+  // G) Deploy ImplementationV2 --> Uncomment when a new implementation is needed
   // --------------------------------------------------------------------------
   //await deployer.deploy(ImplementationV2);
   //const implV2 = await ImplementationV2.deployed();

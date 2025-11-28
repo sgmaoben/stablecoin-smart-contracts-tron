@@ -1,26 +1,47 @@
 {
   "name": "stablecoin-smart-contracts-tron",
   "version": "1.0.0",
-  "description": "Upgradeable ERC20 token with freeze and gas-less transaction capability.",
+  "description": "Upgradeable ERC20 stablecoin on Tron with freeze and advanced features",
   "main": "index.js",
   "directories": {
     "lib": "lib",
     "test": "test"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "compile": "tronbox compile",
+    "test": "tronbox test",
+    "clean": "rm -rf build/",
+    "deploy:nile": "tronbox migrate --network nile",
+    "deploy:shasta": "tronbox migrate --network shasta",
+    "deploy:prod": "tronbox migrate --network prod",
+    "verify": "node scripts/verify.js",
+    "verify:nile": "node scripts/verify.js nile",
+    "verify:shasta": "node scripts/verify.js shasta",
+    "verify:prod": "node scripts/verify.js mainnet"
   },
-  "keywords": [],
+  "keywords": [
+    "tron",
+    "stablecoin",
+    "smart-contract",
+    "upgradeable",
+    "erc20",
+    "blockchain"
+  ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "@openzeppelin/contracts": "^5.4.0",
     "@openzeppelin/contracts-upgradeable": "^5.4.0",
+    "axios": "^1.13.2",
     "dotenv": "^17.2.3",
     "tronweb": "^6.0.4"
   },
   "devDependencies": {
     "tronbox": "^4.0.2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
   }
 }

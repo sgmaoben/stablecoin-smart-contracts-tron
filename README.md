@@ -44,21 +44,35 @@ tronbox compile
 
 ```sh
 # Deploy to Nile testnet (get test TRX from https://nileex.io/join/getJoinPage)
-tronbox migrate --network nile
+npm run deploy:nile
 
 # Or deploy to Shasta testnet
-tronbox migrate --network shasta
+npm run deploy:shasta
 ```
 
-### 6. Deploy to Mainnet (⚠️ Use with Caution)
+### 6. Verify Contracts
 
 ```sh
-tronbox migrate --network prod
+# Automatically verify all deployed contracts
+npm run verify:nile
+
+# Or verify individual contract
+node scripts/verify.js nile <address> <contract-name>
+```
+
+### 7. Deploy to Mainnet (⚠️ Use with Caution)
+
+```sh
+npm run deploy:prod
+npm run verify:prod
 ```
 
 ## 📚 Documentation
 
+- **[QUICK_START.md](./QUICK_START.md)** - 5-minute quick start guide
+- **[VERIFICATION_GUIDE.md](./VERIFICATION_GUIDE.md)** - Detailed contract verification guide
 - **[FIXES_AND_SECURITY.md](./FIXES_AND_SECURITY.md)** - Complete list of fixes and security guidelines
+- **[DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md)** - Pre-deployment checklist
 - **[Tron Documentation](https://developers.tron.network/)** - Official Tron docs
 
 ## 🔑 Key Features

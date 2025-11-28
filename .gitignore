@@ -26,3 +26,9 @@ FIXES_AND_SECURITY.md
 
 # Contract verification files
 verify/
+verify-temp/
+
+# Deployment addresses (may contain sensitive info)
+deployments/
+
+readme/
