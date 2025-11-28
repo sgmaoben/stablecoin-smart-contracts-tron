@@ -15,5 +15,10 @@ docs/
 .env
 node_modules/
 
-DEPOLYMENT_CHECKLIST.md
-FIXS_AND_SECURITY.md
+./DEPOLYMENT_CHECKLIST.md
+./FIXS_AND_SECURITY.md
+
+.vscode/
+.claude/
+.idea/
+verify/
