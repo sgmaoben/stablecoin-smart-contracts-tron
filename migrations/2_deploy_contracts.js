@@ -27,14 +27,16 @@ module.exports = async function (deployer, network, accounts) {
   // --------------------------------------------------------------------------
   await deployer.deploy(ProxyAdmin);
   const proxyAdmin = await ProxyAdmin.deployed();
-  console.log("ProxyAdmin deployed at:", proxyAdmin.address);
+  const proxyAdminBase58 = localTronWeb.address.fromHex(proxyAdmin.address);
+  console.log("ProxyAdmin deployed at:", proxyAdminBase58);
 
   // --------------------------------------------------------------------------
   // C) Deploy ImplementationV1
   // --------------------------------------------------------------------------
   await deployer.deploy(Stablecoin);
   const implV1 = await Stablecoin.deployed();
-  console.log("ImplementationV1 deployed at:", implV1.address);
+  const implBase58 = localTronWeb.address.fromHex(implV1.address);
+  console.log("ImplementationV1 deployed at:", implBase58);
 
 
   // --------------------------------------------------------------------------
@@ -47,7 +49,8 @@ module.exports = async function (deployer, network, accounts) {
     "0x"                // no initialization data
   );
   const proxy = await TransparentUpgradeableProxy.deployed();
-  console.log("TransparentUpgradeableProxy deployed at:", proxy.address);
+  const proxyBase58 = localTronWeb.address.fromHex(proxy.address);
+  console.log("TransparentUpgradeableProxy deployed at:", proxyBase58);
 
   // --------------------------------------------------------------------------
   // E) Initialize Stablecoin (via proxy)
@@ -70,22 +73,27 @@ module.exports = async function (deployer, network, accounts) {
   // F) Save deployment addresses
   // --------------------------------------------------------------------------
   const { saveDeployment } = require('../scripts/save-deployment.js');
+
   const deploymentFile = saveDeployment(network, {
-    proxyAdmin: proxyAdmin.address,
-    implementation: implV1.address,
-    proxy: proxy.address,
+    proxyAdmin: proxyAdminBase58,
+    implementation: implBase58,
+    proxy: proxyBase58,
     deployer: deployerBase58
   });
 
   console.log('\n✅ Deployment completed!');
+  console.log('\n📝 Deployment Summary:');
+  console.log(`   ProxyAdmin: ${proxyAdminBase58}`);
+  console.log(`   Implementation: ${implBase58}`);
+  console.log(`   Proxy: ${proxyBase58}`);
   console.log('\n📝 Next steps:');
   console.log('1. Verify contracts on TronScan:');
   console.log(`   npm run verify ${network}`);
   console.log('');
   console.log('2. Or verify manually:');
-  console.log(`   node scripts/verify.js ${network} ${proxyAdmin.address} ProxyAdmin`);
-  console.log(`   node scripts/verify.js ${network} ${implV1.address} Stablecoin`);
-  console.log(`   node scripts/verify.js ${network} ${proxy.address} TransparentUpgradeableProxy`);
+  console.log(`   node scripts/verify.js ${network} ${proxyAdminBase58} ProxyAdmin`);
+  console.log(`   node scripts/verify.js ${network} ${implBase58} Stablecoin`);
+  console.log(`   node scripts/verify.js ${network} ${proxyBase58} TransparentUpgradeableProxy`);
 
   // G) Deploy ImplementationV2 --> Uncomment when a new implementation is needed
   // --------------------------------------------------------------------------
