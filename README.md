@@ -1,51 +1,101 @@
-# TengeX(KZTX)
+# X Coin - Tron Stablecoin Smart Contracts
 
-Upgradeable ERC20 token with freeze and gas-less transaction capability.
+Upgradeable ERC20 token on Tron with freeze capability and advanced features.
 
-Contract conforms to [EIP-20](https://eips.ethereum.org/EIPS/eip-20), [EIP-712](https://eips.ethereum.org/EIPS/eip-712) and [EIP-2612](https://eips.ethereum.org/EIPS/eip-2612).
+## ⚠️ Important: Tron Compatibility
 
-## Setup
+This project has been optimized for **Tron Virtual Machine (TVM)** compatibility:
+- ✅ Removed EIP-712 Permit (not supported on Tron)
+- ✅ Fixed compiler settings for TVM
+- ✅ Added comprehensive freeze controls
+- ✅ Implements EIP-1967 Transparent Proxy pattern
 
-To install with [Foundry](https://github.com/foundry-rs/foundry):
+## 🚀 Quick Start
 
-```sh
-forge install
-```
-
-## Test
-
-```sh
-forge test
-```
-
-## Build
+### 1. Install Dependencies
 
 ```sh
-forge build
+npm install
 ```
 
-## Deploy
-
-Deploy and verify sample token with Transparent Proxy [EIP-1967](https://eips.ethereum.org/EIPS/eip-1967):
+### 2. Configure Environment
 
 ```sh
-export RPC=
-export PK=
-export ETHERSCAN_API_KEY=
+# Copy the example file
+cp .env.example .env
 
-forge script script/DeployStablecoin.s.sol:DeployStablecoinScript --rpc-url $RPC --private-key $PK --broadcast --verify --etherscan-api-key $ETHERSCAN_API_KEY -vvvv
+# Edit .env and add your private keys
+# ⚠️ NEVER use the private keys from git history!
 ```
 
-Note that some RPCs might have rate limits so concurrent deployments might be rejected. If so, run the script line by line.
+### 3. Generate New Private Keys
 
-## Verify
+```javascript
+node -e "const TronWeb = require('tronweb'); const acc = TronWeb.utils.accounts.generateAccount(); console.log('Private:', acc.privateKey, '\nAddress:', acc.address.base58);"
+```
 
-If the contract is deployed without verification or if the deployed chain is not supported by `forge`, verification could be done independently:
+### 4. Compile Contracts
 
 ```sh
-export ETHERSCAN_API_KEY=
-
-forge verify-contract --chain-id 12345 --compiler-version 0.8.14+commit.80d49f37 0x1234 src/Stablecoin.sol:Stablecoin --verifier-url https://api.explorer.com/api
+tronbox compile
 ```
 
-Note that the `chain-id` and explorer's `verifier-url` is required.
+### 5. Deploy to Testnet
+
+```sh
+# Deploy to Nile testnet (get test TRX from https://nileex.io/join/getJoinPage)
+tronbox migrate --network nile
+
+# Or deploy to Shasta testnet
+tronbox migrate --network shasta
+```
+
+### 6. Deploy to Mainnet (⚠️ Use with Caution)
+
+```sh
+tronbox migrate --network prod
+```
+
+## 📚 Documentation
+
+- **[FIXES_AND_SECURITY.md](./FIXES_AND_SECURITY.md)** - Complete list of fixes and security guidelines
+- **[Tron Documentation](https://developers.tron.network/)** - Official Tron docs
+
+## 🔑 Key Features
+
+- ✅ **Upgradeable**: EIP-1967 Transparent Proxy pattern
+- ✅ **Freeze Control**: Owner can freeze/unfreeze accounts
+- ✅ **Dual Ownership**: Separate owner and autoOwner roles
+- ✅ **Auto Mint/Burn**: Automated operations with nonce protection
+- ✅ **Pausable**: Emergency stop mechanism
+- ✅ **Two-Step Ownership**: Secure ownership transfer
+
+## 📦 Contract Architecture
+
+```
+TransparentUpgradeableProxy
+  ↓ (delegates to)
+Stablecoin Implementation
+  ├─ ERC20Upgradeable
+  ├─ Ownable2StepUpgradeable
+  └─ ERC20PausableUpgradeable
+```
+
+## 🛡️ Security Notes
+
+**Read [FIXES_AND_SECURITY.md](./FIXES_AND_SECURITY.md) before deployment!**
+
+1. **Private Keys**: Never commit real private keys to version control
+2. **Testing**: Always test on testnet first (Nile or Shasta)
+3. **Auditing**: Get contracts audited before mainnet deployment
+4. **Multi-sig**: Consider using multi-sig wallet for owner role
+
+## 🧪 Testing
+
+```sh
+tronbox test
+```
+
+## 📄 License
+
+MIT

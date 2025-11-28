@@ -1,0 +1,26 @@
+{
+  "name": "stablecoin-smart-contracts-tron",
+  "version": "1.0.0",
+  "description": "Upgradeable ERC20 token with freeze and gas-less transaction capability.",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0",
+    "@openzeppelin/contracts-upgradeable": "^5.4.0",
+    "dotenv": "^17.2.3",
+    "tronweb": "^6.0.4"
+  },
+  "devDependencies": {
+    "tronbox": "^4.0.2"
+  }
+}
