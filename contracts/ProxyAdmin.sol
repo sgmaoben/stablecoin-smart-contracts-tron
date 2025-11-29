@@ -1,59 +1,45 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.25;
+pragma solidity ^0.8.22;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/interfaces/IERC1967.sol";
 
 /**
  * @title ProxyAdmin
- * @dev A minimal admin contract to manage a TransparentUpgradeableProxy:
- *      - Upgrades to new implementations
- *      - Calls functions on the proxy (e.g., new initializer)
+ * @dev based on OpenZeppelin ProxyAdmin v5.4.0
+
+/**
+ * @dev ITransparentUpgradeableProxy 接口
  */
+interface ITransparentUpgradeableProxy is IERC1967 {
+    function upgradeToAndCall(address, bytes calldata) external payable;
+}
+
 contract ProxyAdmin is Ownable {
-    /**
-     * @dev Sets the deployer (msg.sender) as the initial owner 
-     *      due to the older Ownable that needs a constructor parameter.
+    /*
+     * @dev 
+     * @param initialOwner 
      */
-    constructor() Ownable(msg.sender) {
-        // The deployer is the initial owner.
+    constructor(address initialOwner) Ownable(initialOwner) {}
+
+    /*
+     * @dev upgrade
+     * @param proxy 
+     * @param implementation 
+     * @param data 
+     */
+    function upgradeAndCall(
+        ITransparentUpgradeableProxy proxy,
+        address implementation,
+        bytes memory data
+    ) public payable virtual onlyOwner {
+        proxy.upgradeToAndCall{value: msg.value}(implementation, data);
     }
 
-    /**
-     * @dev Upgrades the proxy to a new implementation.
-     * @param proxyAddress The TransparentUpgradeableProxy address.
-     * @param newImplementation The address of the new logic contract.
+    /*
+     * @dev return ProxyAdmin version
      */
-    function upgrade(address proxyAddress, address newImplementation) external onlyOwner {
-        (bool success, ) = proxyAddress.call(
-            abi.encodeWithSignature("upgradeTo(address)", newImplementation)
-        );
-        require(success, "ProxyAdmin: upgrade call failed");
-    }
-
-    /**
-     * @dev Allows the admin to call a function on the proxy (e.g. initializeV2()). Very unlikely.
-     * @param proxyAddress The proxy that will receive the call.
-     * @param data The encoded function call data.
-     */
-    function callProxy(address proxyAddress, bytes calldata data)
-        external
-        onlyOwner
-        returns (bytes memory)
-    {
-        (bool success, bytes memory result) = proxyAddress.call(data);
-        require(success, "ProxyAdmin: callProxy failed");
-        return result;
-    }
-
-    /**
-     * @dev Explicit function for transferring the ownership
-     *      of this ProxyAdmin contract to a new account.
-     *      This calls the inherited Ownable's transferOwnership(...)
-     *
-     * @param newOwner The address of the new owner
-     */
-    function transferProxyAdminOwnership(address newOwner) external onlyOwner {
-        require(newOwner != address(0), "ProxyAdmin: new owner is the zero address");
-        transferOwnership(newOwner);  // Inherited from Ownable
+    function version() external pure returns (string memory) {
+        return "SafeProxyAdmin v1.0.0 (OpenZeppelin v5.4.0)";
     }
 }

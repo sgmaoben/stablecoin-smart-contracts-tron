@@ -32,4 +32,6 @@ verify-flattened/
 # Deployment addresses (may contain sensitive info)
 deployments/
 
-readme/
+readme
+scripts/
+hardhat.config.ts

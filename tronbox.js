@@ -35,7 +35,7 @@ module.exports = {
   },
   compilers: {
     solc: {
-      version: '0.8.25',
+      version: '0.8.22',
       // Tron TVM is based on Ethereum's Byzantium fork
       // Do not use Istanbul or Berlin features
       settings: {

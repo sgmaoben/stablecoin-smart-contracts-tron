@@ -11,15 +11,19 @@
     "compile": "tronbox compile",
     "test": "tronbox test",
     "clean": "rm -rf build/",
-    "deploy:nile": "tronbox migrate --network nile",
-    "deploy:shasta": "tronbox migrate --network shasta",
-    "deploy:prod": "tronbox migrate --network prod",
+    "deploy:nile": "tronbox migrate --network nile --reset",
+    "deploy:shasta": "tronbox migrate --network shasta --reset",
+    "deploy:prod": "tronbox migrate --network prod --reset",
+    "upgrade": "node scripts/upgrade.js",
+    "upgrade:nile": "node scripts/upgrade.js nile",
+    "upgrade:shasta": "node scripts/upgrade.js shasta",
     "verify": "node scripts/verify.js",
     "verify:nile": "node scripts/verify.js nile",
     "verify:shasta": "node scripts/verify.js shasta",
     "verify:prod": "node scripts/verify.js mainnet",
     "flatten": "node scripts/flatten.js",
-    "flatten:all": "./scripts/flatten-all.sh"
+    "flatten:custom": "node scripts/flatten-custom-proxy.js",
+    "flatten:all": "node scripts/flatten.js Stablecoin && node scripts/flatten.js SafeProxyAdmin && node scripts/flatten-custom-proxy.js"
   },
   "keywords": [
     "tron",
