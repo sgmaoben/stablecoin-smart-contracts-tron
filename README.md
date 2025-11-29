@@ -311,15 +311,6 @@ A: 检查：
 - ✅ Tron 兼容的 CustomTransparentProxy
 - ✅ 移除所有安全漏洞
 
-### v2.x (已废弃)
-- ⚠️ 使用 ERC1967Proxy + 手动 ProxyAdmin
-- ⚠️ 部分安全问题
-
-### v1.x (已废弃)
-- ❌ 不安全的自定义实现
-- ❌ 存在严重安全漏洞
-- ❌ 不建议使用
-
 ## 📄 许可证
 
 MIT License
