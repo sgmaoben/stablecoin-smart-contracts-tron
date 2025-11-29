@@ -232,16 +232,6 @@ npm run flatten:all          # 扁平化所有合约
 npm test                     # 运行测试（如果有）
 ```
 
-## 📚 文档
-
-详细文档请查看：
-
-- [部署指南](./DEPLOYMENT_GUIDE_V3.md) - 完整的部署步骤和说明
-- [安全审计](./SECURITY_AUDIT_CUSTOM_CONTRACTS.md) - 安全分析和审计报告
-- [代理说明](./CUSTOM_TRANSPARENT_PROXY.md) - CustomTransparentProxy 详细说明
-- [迁移总结](./MIGRATION_SUMMARY.md) - 从旧版本迁移的记录
-- [检查清单](./CHECKLIST.md) - 部署和测试检查清单
-
 ## 🆘 常见问题
 
 ### Q: 部署后如何查看合约地址？
