@@ -1,0 +1,3589 @@
+{
+  "contractName": "CustomTransparentProxy",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_logic",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "admin",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes",
+          "name": "_data",
+          "type": "bytes"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "target",
+          "type": "address"
+        }
+      ],
+      "name": "AddressEmptyCode",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "admin",
+          "type": "address"
+        }
+      ],
+      "name": "ERC1967InvalidAdmin",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "implementation",
+          "type": "address"
+        }
+      ],
+      "name": "ERC1967InvalidImplementation",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ERC1967NonPayable",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "FailedCall",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ProxyDeniedAdminAccess",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "previousAdmin",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "newAdmin",
+          "type": "address"
+        }
+      ],
+      "name": "AdminChanged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "implementation",
+          "type": "address"
+        }
+      ],
+      "name": "Upgraded",
+      "type": "event"
+    },
+    {
+      "stateMutability": "payable",
+      "type": "fallback"
+    }
+  ],
+  "bytecode": "0x60a060405260405162000a0238038062000a02833981016040819052620000269162000462565b828162000034828262000146565b50506001600160a01b038216620000a85760405162461bcd60e51b815260206004820152602d60248201527f437573746f6d5472616e73706172656e7450726f78793a2061646d696e20697360448201526c207a65726f206164647265737360981b60648201526084015b60405180910390fd5b5f826001600160a01b03163b116200011c5760405162461bcd60e51b815260206004820152603060248201527f437573746f6d5472616e73706172656e7450726f78793a2061646d696e206d7560448201526f1cdd08189948184818dbdb9d1c9858dd60821b60648201526084016200009f565b6001600160a01b0382166080526200013d6200013760805190565b620001ab565b50505062000559565b62000151826200021c565b6040516001600160a01b038316907fbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b905f90a28051156200019d5762000198828262000297565b505050565b620001a762000310565b5050565b7f7e644d79422f17c01e4894b5f4f588d331ebfa28653d42ae832dc59e38c9798f620001ec5f80516020620009e2833981519152546001600160a01b031690565b604080516001600160a01b03928316815291841660208301520160405180910390a1620002198162000332565b50565b806001600160a01b03163b5f036200025357604051634c9c8ce360e01b81526001600160a01b03821660048201526024016200009f565b807f360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc5b80546001600160a01b0319166001600160a01b039290921691909117905550565b60605f80846001600160a01b031684604051620002b591906200053c565b5f60405180830381855af49150503d805f8114620002ef576040519150601f19603f3d011682016040523d82523d5f602084013e620002f4565b606091505b5090925090506200030785838362000373565b95945050505050565b3415620003305760405163b398979f60e01b815260040160405180910390fd5b565b6001600160a01b0381166200035d57604051633173bdd160e11b81525f60048201526024016200009f565b805f80516020620009e283398151915262000276565b6060826200038c576200038682620003d9565b620003d2565b8151158015620003a457506001600160a01b0384163b155b15620003cf57604051639996b31560e01b81526001600160a01b03851660048201526024016200009f565b50805b9392505050565b805115620003e957805160208201fd5b60405163d6bda27560e01b815260040160405180910390fd5b80515f906001600160a81b03811681146200041b575f80fd5b6001600160a01b031692915050565b634e487b7160e01b5f52604160045260245ffd5b5f5b838110156200045a57818101518382015260200162000440565b50505f910152565b5f805f6060848603121562000475575f80fd5b620004808462000402565b9250620004906020850162000402565b60408501519092506001600160401b0380821115620004ad575f80fd5b818601915086601f830112620004c1575f80fd5b815181811115620004d657620004d66200042a565b604051601f8201601f19908116603f011681019083821181831017156200050157620005016200042a565b816040528281528960208487010111156200051a575f80fd5b6200052d8360208301602088016200043e565b80955050505050509250925092565b5f82516200054f8184602087016200043e565b9190910192915050565b608051610471620005715f395f601001526104715ff3fe608060405261000c61000e565b005b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316330361007a575f356001600160e01b03191663278f794360e11b14610070576040516334ad5dbb60e21b815260040160405180910390fd5b610078610082565b565b6100786100b0565b5f806100913660048184610302565b81019061009e919061033d565b915091506100ac82826100c0565b5050565b6100786100bb61011a565b610151565b6100c98261016f565b6040516001600160a01b038316907fbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b905f90a28051156101125761010d82826101ea565b505050565b6100ac61025c565b5f61014c7f360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc546001600160a01b031690565b905090565b365f80375f80365f845af43d5f803e80801561016b573d5ff35b3d5ffd5b806001600160a01b03163b5f036101a957604051634c9c8ce360e01b81526001600160a01b03821660048201526024015b60405180910390fd5b7f360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc80546001600160a01b0319166001600160a01b0392909216919091179055565b60605f80846001600160a01b031684604051610206919061040f565b5f60405180830381855af49150503d805f811461023e576040519150601f19603f3d011682016040523d82523d5f602084013e610243565b606091505b509150915061025385838361027b565b95945050505050565b34156100785760405163b398979f60e01b815260040160405180910390fd5b6060826102905761028b826102da565b6102d3565b81511580156102a757506001600160a01b0384163b155b156102d057604051639996b31560e01b81526001600160a01b03851660048201526024016101a0565b50805b9392505050565b8051156102e957805160208201fd5b60405163d6bda27560e01b815260040160405180910390fd5b5f8085851115610310575f80fd5b8386111561031c575f80fd5b5050820193919092039150565b634e487b7160e01b5f52604160045260245ffd5b5f806040838503121561034e575f80fd5b82356001600160a81b0381168114610364575f80fd5b6001600160a01b03169150602083013567ffffffffffffffff80821115610389575f80fd5b818501915085601f83011261039c575f80fd5b8135818111156103ae576103ae610329565b604051601f8201601f19908116603f011681019083821181831017156103d6576103d6610329565b816040528281528860208487010111156103ee575f80fd5b826020860160208301375f6020848301015280955050505050509250929050565b5f82515f5b8181101561042e5760208186018101518583015201610414565b505f92019182525091905056fea26474726f6e5822122038577b2545605d7b7c92c415f23839b72f0d0b140aff6b76b187c7da069d220164736f6c63430008160033b53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+  "deployedBytecode": "0x608060405261000c61000e565b005b7f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316330361007a575f356001600160e01b03191663278f794360e11b14610070576040516334ad5dbb60e21b815260040160405180910390fd5b610078610082565b565b6100786100b0565b5f806100913660048184610302565b81019061009e919061033d565b915091506100ac82826100c0565b5050565b6100786100bb61011a565b610151565b6100c98261016f565b6040516001600160a01b038316907fbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b905f90a28051156101125761010d82826101ea565b505050565b6100ac61025c565b5f61014c7f360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc546001600160a01b031690565b905090565b365f80375f80365f845af43d5f803e80801561016b573d5ff35b3d5ffd5b806001600160a01b03163b5f036101a957604051634c9c8ce360e01b81526001600160a01b03821660048201526024015b60405180910390fd5b7f360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc80546001600160a01b0319166001600160a01b0392909216919091179055565b60605f80846001600160a01b031684604051610206919061040f565b5f60405180830381855af49150503d805f811461023e576040519150601f19603f3d011682016040523d82523d5f602084013e610243565b606091505b509150915061025385838361027b565b95945050505050565b34156100785760405163b398979f60e01b815260040160405180910390fd5b6060826102905761028b826102da565b6102d3565b81511580156102a757506001600160a01b0384163b155b156102d057604051639996b31560e01b81526001600160a01b03851660048201526024016101a0565b50805b9392505050565b8051156102e957805160208201fd5b60405163d6bda27560e01b815260040160405180910390fd5b5f8085851115610310575f80fd5b8386111561031c575f80fd5b5050820193919092039150565b634e487b7160e01b5f52604160045260245ffd5b5f806040838503121561034e575f80fd5b82356001600160a81b0381168114610364575f80fd5b6001600160a01b03169150602083013567ffffffffffffffff80821115610389575f80fd5b818501915085601f83011261039c575f80fd5b8135818111156103ae576103ae610329565b604051601f8201601f19908116603f011681019083821181831017156103d6576103d6610329565b816040528281528860208487010111156103ee575f80fd5b826020860160208301375f6020848301015280955050505050509250929050565b5f82515f5b8181101561042e5760208186018101518583015201610414565b505f92019182525091905056fea26474726f6e5822122038577b2545605d7b7c92c415f23839b72f0d0b140aff6b76b187c7da069d220164736f6c63430008160033",
+  "sourceMap": "592:2461:20:-:0;;;1486:512;;;;;;;;;;;;;;;;;;:::i;:::-;1600:6;1608:5;1155:52:10;1600:6:20;1608:5;1155:29:10;:52::i;:::-;-1:-1:-1;;;;;;;1678:19:20;::::1;1670:77;;;::::0;-1:-1:-1;;;1670:77:20;;1917:2:26;1670:77:20::1;::::0;::::1;1899:21:26::0;1956:2;1936:18;;;1929:30;1995:34;1975:18;;;1968:62;-1:-1:-1;;;2046:18:26;;;2039:43;2099:19;;1670:77:20::1;;;;;;;;;1785:1;1765:5;-1:-1:-1::0;;;;;1765:17:20::1;;:21;1757:82;;;::::0;-1:-1:-1;;;1757:82:20;;2331:2:26;1757:82:20::1;::::0;::::1;2313:21:26::0;2370:2;2350:18;;;2343:30;2409:34;2389:18;;;2382:62;-1:-1:-1;;;2460:18:26;;;2453:46;2516:19;;1757:82:20::1;2129:412:26::0;1757:82:20::1;-1:-1:-1::0;;;;;1850:14:20;::::1;;::::0;1952:39:::1;1977:13;2145:6:::0;;;2065:93;1977:13:::1;1952:24;:39::i;:::-;1486:512:::0;;;592:2461;;2264:344:11;2355:37;2374:17;2355:18;:37::i;:::-;2407:36;;-1:-1:-1;;;;;2407:36:11;;;;;;;;2458:11;;:15;2454:148;;2489:53;2518:17;2537:4;2489:28;:53::i;:::-;;2264:344;;:::o;2454:148::-;2573:18;:16;:18::i;:::-;2264:344;;:::o;3827:142::-;3890:43;3912:10;-1:-1:-1;;;;;;;;;;;3356:44:11;-1:-1:-1;;;;;3356:44:11;;3287:120;3912:10;3890:43;;;-1:-1:-1;;;;;2776:15:26;;;2758:34;;2828:15;;;2823:2;2808:18;;2801:43;2693:18;3890:43:11;;;;;;;3943:19;3953:8;3943:9;:19::i;:::-;3827:142;:::o;1671:281::-;1748:17;-1:-1:-1;;;;;1748:29:11;;1781:1;1748:34;1744:119;;1805:47;;-1:-1:-1;;;1805:47:11;;-1:-1:-1;;;;;3019:32:26;;1805:47:11;;;3001:51:26;2974:18;;1805:47:11;2855:203:26;1744:119:11;1928:17;811:66;1872:47;:73;;-1:-1:-1;;;;;;1872:73:11;-1:-1:-1;;;;;1872:73:11;;;;;;;;;;-1:-1:-1;1671:281:11:o;3916:253:16:-;3999:12;4024;4038:23;4065:6;-1:-1:-1;;;;;4065:19:16;4085:4;4065:25;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;4023:67:16;;-1:-1:-1;4023:67:16;-1:-1:-1;4107:55:16;4134:6;4023:67;;4107:26;:55::i;:::-;4100:62;3916:253;-1:-1:-1;;;;;3916:253:16:o;6113:122:11:-;6163:9;:13;6159:70;;6199:19;;-1:-1:-1;;;6199:19:11;;;;;;;;;;;6159:70;6113:122::o;3490:217::-;-1:-1:-1;;;;;3549:22:11;;3545:91;;3594:31;;-1:-1:-1;;;3594:31:11;;3622:1;3594:31;;;3001:51:26;2974:18;;3594:31:11;2855:203:26;3545:91:11;3692:8;-1:-1:-1;;;;;;;;;;;3645:38:11;1899:163:19:o;4437:582:16:-;4581:12;4610:7;4605:408;;4633:19;4641:10;4633:7;:19::i;:::-;4605:408;;;4857:17;;:22;:49;;;;-1:-1:-1;;;;;;4883:18:16;;;:23;4857:49;4853:119;;;4933:24;;-1:-1:-1;;;4933:24:16;;-1:-1:-1;;;;;3019:32:26;;4933:24:16;;;3001:51:26;2974:18;;4933:24:16;2855:203:26;4853:119:16;-1:-1:-1;4992:10:16;4605:408;4437:582;;;;;:::o;5559:434::-;5690:17;;:21;5686:301;;5894:10;5888:17;5881:4;5869:10;5865:21;5858:48;5686:301;5957:19;;-1:-1:-1;;;5957:19:16;;;;;;;;;;;14:238:26;99:13;;64:5;;-1:-1:-1;;;;;143:33:26;;131:46;;121:74;;191:1;188;181:12;121:74;-1:-1:-1;;;;;213:33:26;;14:238;-1:-1:-1;;14:238:26:o;257:127::-;318:10;313:3;309:20;306:1;299:31;349:4;346:1;339:15;373:4;370:1;363:15;389:250;474:1;484:113;498:6;495:1;492:13;484:113;;;574:11;;;568:18;555:11;;;548:39;520:2;513:10;484:113;;;-1:-1:-1;;631:1:26;613:16;;606:27;389:250::o;644:1066::-;741:6;749;757;810:2;798:9;789:7;785:23;781:32;778:52;;;826:1;823;816:12;778:52;849:40;879:9;849:40;:::i;:::-;839:50;;908:49;953:2;942:9;938:18;908:49;:::i;:::-;1001:2;986:18;;980:25;898:59;;-1:-1:-1;;;;;;1054:14:26;;;1051:34;;;1081:1;1078;1071:12;1051:34;1119:6;1108:9;1104:22;1094:32;;1164:7;1157:4;1153:2;1149:13;1145:27;1135:55;;1186:1;1183;1176:12;1135:55;1215:2;1209:9;1237:2;1233;1230:10;1227:36;;;1243:18;;:::i;:::-;1318:2;1312:9;1286:2;1372:13;;-1:-1:-1;;1368:22:26;;;1392:2;1364:31;1360:40;1348:53;;;1416:18;;;1436:22;;;1413:46;1410:72;;;1462:18;;:::i;:::-;1502:10;1498:2;1491:22;1537:2;1529:6;1522:18;1577:7;1572:2;1567;1563;1559:11;1555:20;1552:33;1549:53;;;1598:1;1595;1588:12;1549:53;1611:68;1676:2;1671;1663:6;1659:15;1654:2;1650;1646:11;1611:68;:::i;:::-;1698:6;1688:16;;;;;;;644:1066;;;;;:::o;3063:287::-;3192:3;3230:6;3224:13;3246:66;3305:6;3300:3;3293:4;3285:6;3281:17;3246:66;:::i;:::-;3328:16;;;;;3063:287;-1:-1:-1;;3063:287:26:o;:::-;592:2461:20;;;;;;;;;;;;",
+  "deployedSourceMap": "592:2461:20:-:0;;;2649:11:12;:9;:11::i;:::-;592:2461:20;2300:369;2145:6;-1:-1:-1;;;;;2361:27:20;:10;:27;2357:306;;2408:7;;-1:-1:-1;;;;;;2408:7:20;-1:-1:-1;;;2408:65:20;2404:201;;2500:24;;-1:-1:-1;;;2500:24:20;;;;;;;;;;;2404:201;2563:27;:25;:27::i;:::-;2300:369::o;2357:306::-;2635:17;:15;:17::i;2834:217::-;2890:25;;2949:12;:8;2958:1;2949:8;2890:25;2949:12;:::i;:::-;2938:42;;;;;;;:::i;:::-;2889:91;;;;2990:54;3020:17;3039:4;2990:29;:54::i;:::-;2879:172;;2834:217::o;2323:83:12:-;2371:28;2381:17;:15;:17::i;:::-;2371:9;:28::i;2264:344:11:-;2355:37;2374:17;2355:18;:37::i;:::-;2407:36;;-1:-1:-1;;;;;2407:36:11;;;;;;;;2458:11;;:15;2454:148;;2489:53;2518:17;2537:4;2489:28;:53::i;:::-;;2879:172:20;;2834:217::o;2454:148:11:-;2573:18;:16;:18::i;1583:132:10:-;1650:7;1676:32;811:66:11;1519:53;-1:-1:-1;;;;;1519:53:11;;1441:138;1676:32:10;1669:39;;1583:132;:::o;949:895:12:-;1287:14;1284:1;1281;1268:34;1501:1;1498;1482:14;1479:1;1463:14;1456:5;1443:60;1577:16;1574:1;1571;1556:38;1615:6;1682:66;;;;1797:16;1794:1;1787:27;1682:66;1717:16;1714:1;1707:27;1671:281:11;1748:17;-1:-1:-1;;;;;1748:29:11;;1781:1;1748:34;1744:119;;1805:47;;-1:-1:-1;;;1805:47:11;;-1:-1:-1;;;;;1780:32:26;;1805:47:11;;;1762:51:26;1735:18;;1805:47:11;;;;;;;;1744:119;811:66;1872:73;;-1:-1:-1;;;;;;1872:73:11;-1:-1:-1;;;;;1872:73:11;;;;;;;;;;1671:281::o;3916:253:16:-;3999:12;4024;4038:23;4065:6;-1:-1:-1;;;;;4065:19:16;4085:4;4065:25;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;4023:67;;;;4107:55;4134:6;4142:7;4151:10;4107:26;:55::i;:::-;4100:62;3916:253;-1:-1:-1;;;;;3916:253:16:o;6113:122:11:-;6163:9;:13;6159:70;;6199:19;;-1:-1:-1;;;6199:19:11;;;;;;;;;;;4437:582:16;4581:12;4610:7;4605:408;;4633:19;4641:10;4633:7;:19::i;:::-;4605:408;;;4857:17;;:22;:49;;;;-1:-1:-1;;;;;;4883:18:16;;;:23;4857:49;4853:119;;;4933:24;;-1:-1:-1;;;4933:24:16;;-1:-1:-1;;;;;1780:32:26;;4933:24:16;;;1762:51:26;1735:18;;4933:24:16;1616:203:26;4853:119:16;-1:-1:-1;4992:10:16;4605:408;4437:582;;;;;:::o;5559:434::-;5690:17;;:21;5686:301;;5894:10;5888:17;5881:4;5869:10;5865:21;5858:48;5686:301;5957:19;;-1:-1:-1;;;5957:19:16;;;;;;;;;;;14:331:26;119:9;130;172:8;160:10;157:24;154:44;;;194:1;191;184:12;154:44;223:6;213:8;210:20;207:40;;;243:1;240;233:12;207:40;-1:-1:-1;;269:23:26;;;314:25;;;;;-1:-1:-1;14:331:26:o;350:127::-;411:10;406:3;402:20;399:1;392:31;442:4;439:1;432:15;466:4;463:1;456:15;482:1129;567:6;575;628:2;616:9;607:7;603:23;599:32;596:52;;;644:1;641;634:12;596:52;670:23;;-1:-1:-1;;;;;722:31:26;;712:42;;702:70;;768:1;765;758:12;702:70;-1:-1:-1;;;;;791:31:26;;-1:-1:-1;873:2:26;858:18;;845:32;896:18;926:14;;;923:34;;;953:1;950;943:12;923:34;991:6;980:9;976:22;966:32;;1036:7;1029:4;1025:2;1021:13;1017:27;1007:55;;1058:1;1055;1048:12;1007:55;1094:2;1081:16;1116:2;1112;1109:10;1106:36;;;1122:18;;:::i;:::-;1197:2;1191:9;1165:2;1251:13;;-1:-1:-1;;1247:22:26;;;1271:2;1243:31;1239:40;1227:53;;;1295:18;;;1315:22;;;1292:46;1289:72;;;1341:18;;:::i;:::-;1381:10;1377:2;1370:22;1416:2;1408:6;1401:18;1456:7;1451:2;1446;1442;1438:11;1434:20;1431:33;1428:53;;;1477:1;1474;1467:12;1428:53;1533:2;1528;1524;1520:11;1515:2;1507:6;1503:15;1490:46;1578:1;1573:2;1568;1560:6;1556:15;1552:24;1545:35;1599:6;1589:16;;;;;;;482:1129;;;;;:::o;1824:412::-;1953:3;1991:6;1985:13;2016:1;2026:129;2040:6;2037:1;2034:13;2026:129;;;2138:4;2122:14;;;2118:25;;2112:32;2099:11;;;2092:53;2055:12;2026:129;;;-1:-1:-1;2210:1:26;2174:16;;2199:13;;;-1:-1:-1;2174:16:26;1824:412;-1:-1:-1;1824:412:26:o",
+  "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.22;\n\nimport \"@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol\";\nimport \"@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol\";\nimport \"@openzeppelin/contracts/interfaces/IERC1967.sol\";\n\n/**\n * @title CustomTransparentProxy\n\n/**\n * @dev Interface for {TransparentUpgradeableProxy}\n */\ninterface ITransparentUpgradeableProxy is IERC1967 {\n    function upgradeToAndCall(address newImplementation, bytes calldata data) external payable;\n}\n\n/**\n * @dev Custom TransparentUpgradeableProxy that accepts an existing ProxyAdmin address\n */\ncontract CustomTransparentProxy is ERC1967Proxy {\n    // An immutable address for the admin to avoid unnecessary SLOADs before each call\n    address private immutable _admin;\n\n    /**\n     * @dev The proxy caller is the current admin, and can't fallback to the proxy target.\n     */\n    error ProxyDeniedAdminAccess();\n\n    /**\n     * @dev Initializes an upgradeable proxy managed by an EXISTING ProxyAdmin instance at `admin`,\n     * backed by the implementation at `_logic`, and optionally initialized with `_data`.\n     *\n     * @param _logic Address of the implementation contract\n     * @param admin Address of the existing ProxyAdmin contract (must be already deployed)\n     * @param _data Initialization data for the implementation\n     *\n     * Requirements:\n     * - `_logic` must be a contract address\n     * - `admin` must be a contract address (the deployed ProxyAdmin)\n     */\n    constructor(\n        address _logic,\n        address admin,\n        bytes memory _data\n    ) payable ERC1967Proxy(_logic, _data) {\n        // Validate that admin is a contract\n        require(admin != address(0), \"CustomTransparentProxy: admin is zero address\");\n        require(admin.code.length > 0, \"CustomTransparentProxy: admin must be a contract\");\n\n        _admin = admin;\n        // Set the storage value and emit an event for ERC-1967 compatibility\n        ERC1967Utils.changeAdmin(_proxyAdmin());\n    }\n\n    /**\n     * @dev Returns the admin of this proxy.\n     */\n    function _proxyAdmin() internal view virtual returns (address) {\n        return _admin;\n    }\n\n    /**\n     * @dev If caller is the admin process the call internally, otherwise transparently fallback to the proxy behavior.\n     */\n    function _fallback() internal virtual override {\n        if (msg.sender == _proxyAdmin()) {\n            if (msg.sig != ITransparentUpgradeableProxy.upgradeToAndCall.selector) {\n                revert ProxyDeniedAdminAccess();\n            } else {\n                _dispatchUpgradeToAndCall();\n            }\n        } else {\n            super._fallback();\n        }\n    }\n\n    /**\n     * @dev Upgrade the implementation of the proxy.\n     *\n     * Requirements:\n     *\n     * - If `data` is empty, `msg.value` must be zero.\n     */\n    function _dispatchUpgradeToAndCall() private {\n        (address newImplementation, bytes memory data) = abi.decode(msg.data[4:], (address, bytes));\n        ERC1967Utils.upgradeToAndCall(newImplementation, data);\n    }\n}\n",
+  "sourcePath": "contracts/CustomTransparentProxy.sol",
+  "ast": {
+    "absolutePath": "contracts/CustomTransparentProxy.sol",
+    "exportedSymbols": {
+      "Address": [
+        2520
+      ],
+      "CustomTransparentProxy": [
+        2838
+      ],
+      "ERC1967Proxy": [
+        1816
+      ],
+      "ERC1967Utils": [
+        2110
+      ],
+      "IBeacon": [
+        2156
+      ],
+      "IERC1967": [
+        1641
+      ],
+      "ITransparentUpgradeableProxy": [
+        2712
+      ],
+      "Proxy": [
+        2146
+      ],
+      "StorageSlot": [
+        2696
+      ]
+    },
+    "id": 2839,
+    "license": "MIT",
+    "nodeType": "SourceUnit",
+    "nodes": [
+      {
+        "id": 2698,
+        "literals": [
+          "solidity",
+          "^",
+          "0.8",
+          ".22"
+        ],
+        "nodeType": "PragmaDirective",
+        "src": "32:24:20"
+      },
+      {
+        "absolutePath": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+        "file": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+        "id": 2699,
+        "nameLocation": "-1:-1:-1",
+        "nodeType": "ImportDirective",
+        "scope": 2839,
+        "sourceUnit": 2111,
+        "src": "58:64:20",
+        "symbolAliases": [],
+        "unitAlias": ""
+      },
+      {
+        "absolutePath": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+        "file": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+        "id": 2700,
+        "nameLocation": "-1:-1:-1",
+        "nodeType": "ImportDirective",
+        "scope": 2839,
+        "sourceUnit": 1817,
+        "src": "123:64:20",
+        "symbolAliases": [],
+        "unitAlias": ""
+      },
+      {
+        "absolutePath": "@openzeppelin/contracts/interfaces/IERC1967.sol",
+        "file": "@openzeppelin/contracts/interfaces/IERC1967.sol",
+        "id": 2701,
+        "nameLocation": "-1:-1:-1",
+        "nodeType": "ImportDirective",
+        "scope": 2839,
+        "sourceUnit": 1642,
+        "src": "188:57:20",
+        "symbolAliases": [],
+        "unitAlias": ""
+      },
+      {
+        "abstract": false,
+        "baseContracts": [
+          {
+            "baseName": {
+              "id": 2703,
+              "name": "IERC1967",
+              "nameLocations": [
+                "387:8:20"
+              ],
+              "nodeType": "IdentifierPath",
+              "referencedDeclaration": 1641,
+              "src": "387:8:20"
+            },
+            "id": 2704,
+            "nodeType": "InheritanceSpecifier",
+            "src": "387:8:20"
+          }
+        ],
+        "canonicalName": "ITransparentUpgradeableProxy",
+        "contractDependencies": [],
+        "contractKind": "interface",
+        "documentation": {
+          "id": 2702,
+          "nodeType": "StructuredDocumentation",
+          "src": "247:97:20",
+          "text": " @title CustomTransparentProxy\n/**\n @dev Interface for {TransparentUpgradeableProxy}"
+        },
+        "fullyImplemented": false,
+        "id": 2712,
+        "linearizedBaseContracts": [
+          2712,
+          1641
+        ],
+        "name": "ITransparentUpgradeableProxy",
+        "nameLocation": "355:28:20",
+        "nodeType": "ContractDefinition",
+        "nodes": [
+          {
+            "functionSelector": "4f1ef286",
+            "id": 2711,
+            "implemented": false,
+            "kind": "function",
+            "modifiers": [],
+            "name": "upgradeToAndCall",
+            "nameLocation": "411:16:20",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2709,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 2706,
+                  "mutability": "mutable",
+                  "name": "newImplementation",
+                  "nameLocation": "436:17:20",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2711,
+                  "src": "428:25:20",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 2705,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "428:7:20",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 2708,
+                  "mutability": "mutable",
+                  "name": "data",
+                  "nameLocation": "470:4:20",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2711,
+                  "src": "455:19:20",
+                  "stateVariable": false,
+                  "storageLocation": "calldata",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bytes_calldata_ptr",
+                    "typeString": "bytes"
+                  },
+                  "typeName": {
+                    "id": 2707,
+                    "name": "bytes",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "455:5:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes_storage_ptr",
+                      "typeString": "bytes"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "427:48:20"
+            },
+            "returnParameters": {
+              "id": 2710,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "492:0:20"
+            },
+            "scope": 2712,
+            "src": "402:91:20",
+            "stateMutability": "payable",
+            "virtual": false,
+            "visibility": "external"
+          }
+        ],
+        "scope": 2839,
+        "src": "345:150:20",
+        "usedErrors": [],
+        "usedEvents": [
+          1628,
+          1635,
+          1640
+        ]
+      },
+      {
+        "abstract": false,
+        "baseContracts": [
+          {
+            "baseName": {
+              "id": 2714,
+              "name": "ERC1967Proxy",
+              "nameLocations": [
+                "627:12:20"
+              ],
+              "nodeType": "IdentifierPath",
+              "referencedDeclaration": 1816,
+              "src": "627:12:20"
+            },
+            "id": 2715,
+            "nodeType": "InheritanceSpecifier",
+            "src": "627:12:20"
+          }
+        ],
+        "canonicalName": "CustomTransparentProxy",
+        "contractDependencies": [],
+        "contractKind": "contract",
+        "documentation": {
+          "id": 2713,
+          "nodeType": "StructuredDocumentation",
+          "src": "497:94:20",
+          "text": " @dev Custom TransparentUpgradeableProxy that accepts an existing ProxyAdmin address"
+        },
+        "fullyImplemented": true,
+        "id": 2838,
+        "linearizedBaseContracts": [
+          2838,
+          1816,
+          2146
+        ],
+        "name": "CustomTransparentProxy",
+        "nameLocation": "601:22:20",
+        "nodeType": "ContractDefinition",
+        "nodes": [
+          {
+            "constant": false,
+            "id": 2717,
+            "mutability": "immutable",
+            "name": "_admin",
+            "nameLocation": "759:6:20",
+            "nodeType": "VariableDeclaration",
+            "scope": 2838,
+            "src": "733:32:20",
+            "stateVariable": true,
+            "storageLocation": "default",
+            "typeDescriptions": {
+              "typeIdentifier": "t_address",
+              "typeString": "address"
+            },
+            "typeName": {
+              "id": 2716,
+              "name": "address",
+              "nodeType": "ElementaryTypeName",
+              "src": "733:7:20",
+              "stateMutability": "nonpayable",
+              "typeDescriptions": {
+                "typeIdentifier": "t_address",
+                "typeString": "address"
+              }
+            },
+            "visibility": "private"
+          },
+          {
+            "documentation": {
+              "id": 2718,
+              "nodeType": "StructuredDocumentation",
+              "src": "772:102:20",
+              "text": " @dev The proxy caller is the current admin, and can't fallback to the proxy target."
+            },
+            "errorSelector": "d2b576ec",
+            "id": 2720,
+            "name": "ProxyDeniedAdminAccess",
+            "nameLocation": "885:22:20",
+            "nodeType": "ErrorDefinition",
+            "parameters": {
+              "id": 2719,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "907:2:20"
+            },
+            "src": "879:31:20"
+          },
+          {
+            "body": {
+              "id": 2764,
+              "nodeType": "Block",
+              "src": "1615:383:20",
+              "statements": [
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "commonType": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        },
+                        "id": 2740,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "leftExpression": {
+                          "id": 2735,
+                          "name": "admin",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 2725,
+                          "src": "1678:5:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          }
+                        },
+                        "nodeType": "BinaryOperation",
+                        "operator": "!=",
+                        "rightExpression": {
+                          "arguments": [
+                            {
+                              "hexValue": "30",
+                              "id": 2738,
+                              "isConstant": false,
+                              "isLValue": false,
+                              "isPure": true,
+                              "kind": "number",
+                              "lValueRequested": false,
+                              "nodeType": "Literal",
+                              "src": "1695:1:20",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_rational_0_by_1",
+                                "typeString": "int_const 0"
+                              },
+                              "value": "0"
+                            }
+                          ],
+                          "expression": {
+                            "argumentTypes": [
+                              {
+                                "typeIdentifier": "t_rational_0_by_1",
+                                "typeString": "int_const 0"
+                              }
+                            ],
+                            "id": 2737,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "lValueRequested": false,
+                            "nodeType": "ElementaryTypeNameExpression",
+                            "src": "1687:7:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_type$_t_address_$",
+                              "typeString": "type(address)"
+                            },
+                            "typeName": {
+                              "id": 2736,
+                              "name": "address",
+                              "nodeType": "ElementaryTypeName",
+                              "src": "1687:7:20",
+                              "typeDescriptions": {}
+                            }
+                          },
+                          "id": 2739,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": true,
+                          "kind": "typeConversion",
+                          "lValueRequested": false,
+                          "nameLocations": [],
+                          "names": [],
+                          "nodeType": "FunctionCall",
+                          "src": "1687:10:20",
+                          "tryCall": false,
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          }
+                        },
+                        "src": "1678:19:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      },
+                      {
+                        "hexValue": "437573746f6d5472616e73706172656e7450726f78793a2061646d696e206973207a65726f2061646472657373",
+                        "id": 2741,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "kind": "string",
+                        "lValueRequested": false,
+                        "nodeType": "Literal",
+                        "src": "1699:47:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_stringliteral_b467908ca0fc041dbd1a40717637a0247122117e37f2f11fb53661f0bef80610",
+                          "typeString": "literal_string \"CustomTransparentProxy: admin is zero address\""
+                        },
+                        "value": "CustomTransparentProxy: admin is zero address"
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        {
+                          "typeIdentifier": "t_stringliteral_b467908ca0fc041dbd1a40717637a0247122117e37f2f11fb53661f0bef80610",
+                          "typeString": "literal_string \"CustomTransparentProxy: admin is zero address\""
+                        }
+                      ],
+                      "id": 2734,
+                      "name": "require",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [
+                        4294967278,
+                        4294967278
+                      ],
+                      "referencedDeclaration": 4294967278,
+                      "src": "1670:7:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+                        "typeString": "function (bool,string memory) pure"
+                      }
+                    },
+                    "id": 2742,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "1670:77:20",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 2743,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1670:77:20"
+                },
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "commonType": {
+                          "typeIdentifier": "t_uint256",
+                          "typeString": "uint256"
+                        },
+                        "id": 2749,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "leftExpression": {
+                          "expression": {
+                            "expression": {
+                              "id": 2745,
+                              "name": "admin",
+                              "nodeType": "Identifier",
+                              "overloadedDeclarations": [],
+                              "referencedDeclaration": 2725,
+                              "src": "1765:5:20",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_address",
+                                "typeString": "address"
+                              }
+                            },
+                            "id": 2746,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": false,
+                            "lValueRequested": false,
+                            "memberLocation": "1771:4:20",
+                            "memberName": "code",
+                            "nodeType": "MemberAccess",
+                            "src": "1765:10:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_bytes_memory_ptr",
+                              "typeString": "bytes memory"
+                            }
+                          },
+                          "id": 2747,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "memberLocation": "1776:6:20",
+                          "memberName": "length",
+                          "nodeType": "MemberAccess",
+                          "src": "1765:17:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_uint256",
+                            "typeString": "uint256"
+                          }
+                        },
+                        "nodeType": "BinaryOperation",
+                        "operator": ">",
+                        "rightExpression": {
+                          "hexValue": "30",
+                          "id": 2748,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": true,
+                          "kind": "number",
+                          "lValueRequested": false,
+                          "nodeType": "Literal",
+                          "src": "1785:1:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_rational_0_by_1",
+                            "typeString": "int_const 0"
+                          },
+                          "value": "0"
+                        },
+                        "src": "1765:21:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      },
+                      {
+                        "hexValue": "437573746f6d5472616e73706172656e7450726f78793a2061646d696e206d757374206265206120636f6e7472616374",
+                        "id": 2750,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "kind": "string",
+                        "lValueRequested": false,
+                        "nodeType": "Literal",
+                        "src": "1788:50:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_stringliteral_0125e03ccdfcd92438b691949dd3b1d2dba028b179cacf54b36852d977816cf0",
+                          "typeString": "literal_string \"CustomTransparentProxy: admin must be a contract\""
+                        },
+                        "value": "CustomTransparentProxy: admin must be a contract"
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        {
+                          "typeIdentifier": "t_stringliteral_0125e03ccdfcd92438b691949dd3b1d2dba028b179cacf54b36852d977816cf0",
+                          "typeString": "literal_string \"CustomTransparentProxy: admin must be a contract\""
+                        }
+                      ],
+                      "id": 2744,
+                      "name": "require",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [
+                        4294967278,
+                        4294967278
+                      ],
+                      "referencedDeclaration": 4294967278,
+                      "src": "1757:7:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+                        "typeString": "function (bool,string memory) pure"
+                      }
+                    },
+                    "id": 2751,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "1757:82:20",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 2752,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1757:82:20"
+                },
+                {
+                  "expression": {
+                    "id": 2755,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "leftHandSide": {
+                      "id": 2753,
+                      "name": "_admin",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 2717,
+                      "src": "1850:6:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      }
+                    },
+                    "nodeType": "Assignment",
+                    "operator": "=",
+                    "rightHandSide": {
+                      "id": 2754,
+                      "name": "admin",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 2725,
+                      "src": "1859:5:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      }
+                    },
+                    "src": "1850:14:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "id": 2756,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1850:14:20"
+                },
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "arguments": [],
+                        "expression": {
+                          "argumentTypes": [],
+                          "id": 2760,
+                          "name": "_proxyAdmin",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 2774,
+                          "src": "1977:11:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_function_internal_view$__$returns$_t_address_$",
+                            "typeString": "function () view returns (address)"
+                          }
+                        },
+                        "id": 2761,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "kind": "functionCall",
+                        "lValueRequested": false,
+                        "nameLocations": [],
+                        "names": [],
+                        "nodeType": "FunctionCall",
+                        "src": "1977:13:20",
+                        "tryCall": false,
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      ],
+                      "expression": {
+                        "id": 2757,
+                        "name": "ERC1967Utils",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2110,
+                        "src": "1952:12:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_type$_t_contract$_ERC1967Utils_$2110_$",
+                          "typeString": "type(library ERC1967Utils)"
+                        }
+                      },
+                      "id": 2759,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "lValueRequested": false,
+                      "memberLocation": "1965:11:20",
+                      "memberName": "changeAdmin",
+                      "nodeType": "MemberAccess",
+                      "referencedDeclaration": 1992,
+                      "src": "1952:24:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_internal_nonpayable$_t_address_$returns$__$",
+                        "typeString": "function (address)"
+                      }
+                    },
+                    "id": 2762,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "1952:39:20",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 2763,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1952:39:20"
+                }
+              ]
+            },
+            "documentation": {
+              "id": 2721,
+              "nodeType": "StructuredDocumentation",
+              "src": "916:565:20",
+              "text": " @dev Initializes an upgradeable proxy managed by an EXISTING ProxyAdmin instance at `admin`,\n backed by the implementation at `_logic`, and optionally initialized with `_data`.\n @param _logic Address of the implementation contract\n @param admin Address of the existing ProxyAdmin contract (must be already deployed)\n @param _data Initialization data for the implementation\n Requirements:\n - `_logic` must be a contract address\n - `admin` must be a contract address (the deployed ProxyAdmin)"
+            },
+            "id": 2765,
+            "implemented": true,
+            "kind": "constructor",
+            "modifiers": [
+              {
+                "arguments": [
+                  {
+                    "id": 2730,
+                    "name": "_logic",
+                    "nodeType": "Identifier",
+                    "overloadedDeclarations": [],
+                    "referencedDeclaration": 2723,
+                    "src": "1600:6:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  {
+                    "id": 2731,
+                    "name": "_data",
+                    "nodeType": "Identifier",
+                    "overloadedDeclarations": [],
+                    "referencedDeclaration": 2727,
+                    "src": "1608:5:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes_memory_ptr",
+                      "typeString": "bytes memory"
+                    }
+                  }
+                ],
+                "id": 2732,
+                "kind": "baseConstructorSpecifier",
+                "modifierName": {
+                  "id": 2729,
+                  "name": "ERC1967Proxy",
+                  "nameLocations": [
+                    "1587:12:20"
+                  ],
+                  "nodeType": "IdentifierPath",
+                  "referencedDeclaration": 1816,
+                  "src": "1587:12:20"
+                },
+                "nodeType": "ModifierInvocation",
+                "src": "1587:27:20"
+              }
+            ],
+            "name": "",
+            "nameLocation": "-1:-1:-1",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2728,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 2723,
+                  "mutability": "mutable",
+                  "name": "_logic",
+                  "nameLocation": "1515:6:20",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2765,
+                  "src": "1507:14:20",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 2722,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "1507:7:20",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 2725,
+                  "mutability": "mutable",
+                  "name": "admin",
+                  "nameLocation": "1539:5:20",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2765,
+                  "src": "1531:13:20",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 2724,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "1531:7:20",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 2727,
+                  "mutability": "mutable",
+                  "name": "_data",
+                  "nameLocation": "1567:5:20",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2765,
+                  "src": "1554:18:20",
+                  "stateVariable": false,
+                  "storageLocation": "memory",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bytes_memory_ptr",
+                    "typeString": "bytes"
+                  },
+                  "typeName": {
+                    "id": 2726,
+                    "name": "bytes",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "1554:5:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes_storage_ptr",
+                      "typeString": "bytes"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "1497:81:20"
+            },
+            "returnParameters": {
+              "id": 2733,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "1615:0:20"
+            },
+            "scope": 2838,
+            "src": "1486:512:20",
+            "stateMutability": "payable",
+            "virtual": false,
+            "visibility": "public"
+          },
+          {
+            "body": {
+              "id": 2773,
+              "nodeType": "Block",
+              "src": "2128:30:20",
+              "statements": [
+                {
+                  "expression": {
+                    "id": 2771,
+                    "name": "_admin",
+                    "nodeType": "Identifier",
+                    "overloadedDeclarations": [],
+                    "referencedDeclaration": 2717,
+                    "src": "2145:6:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "functionReturnParameters": 2770,
+                  "id": 2772,
+                  "nodeType": "Return",
+                  "src": "2138:13:20"
+                }
+              ]
+            },
+            "documentation": {
+              "id": 2766,
+              "nodeType": "StructuredDocumentation",
+              "src": "2004:56:20",
+              "text": " @dev Returns the admin of this proxy."
+            },
+            "id": 2774,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [],
+            "name": "_proxyAdmin",
+            "nameLocation": "2074:11:20",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2767,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2085:2:20"
+            },
+            "returnParameters": {
+              "id": 2770,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 2769,
+                  "mutability": "mutable",
+                  "name": "",
+                  "nameLocation": "-1:-1:-1",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2774,
+                  "src": "2119:7:20",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 2768,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "2119:7:20",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "2118:9:20"
+            },
+            "scope": 2838,
+            "src": "2065:93:20",
+            "stateMutability": "view",
+            "virtual": true,
+            "visibility": "internal"
+          },
+          {
+            "baseFunctions": [
+              2137
+            ],
+            "body": {
+              "id": 2807,
+              "nodeType": "Block",
+              "src": "2347:322:20",
+              "statements": [
+                {
+                  "condition": {
+                    "commonType": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    },
+                    "id": 2783,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "leftExpression": {
+                      "expression": {
+                        "id": 2779,
+                        "name": "msg",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 4294967281,
+                        "src": "2361:3:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_magic_message",
+                          "typeString": "msg"
+                        }
+                      },
+                      "id": 2780,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "lValueRequested": false,
+                      "memberLocation": "2365:6:20",
+                      "memberName": "sender",
+                      "nodeType": "MemberAccess",
+                      "src": "2361:10:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      }
+                    },
+                    "nodeType": "BinaryOperation",
+                    "operator": "==",
+                    "rightExpression": {
+                      "arguments": [],
+                      "expression": {
+                        "argumentTypes": [],
+                        "id": 2781,
+                        "name": "_proxyAdmin",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2774,
+                        "src": "2375:11:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_function_internal_view$__$returns$_t_address_$",
+                          "typeString": "function () view returns (address)"
+                        }
+                      },
+                      "id": 2782,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "kind": "functionCall",
+                      "lValueRequested": false,
+                      "nameLocations": [],
+                      "names": [],
+                      "nodeType": "FunctionCall",
+                      "src": "2375:13:20",
+                      "tryCall": false,
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      }
+                    },
+                    "src": "2361:27:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bool",
+                      "typeString": "bool"
+                    }
+                  },
+                  "falseBody": {
+                    "id": 2805,
+                    "nodeType": "Block",
+                    "src": "2621:42:20",
+                    "statements": [
+                      {
+                        "expression": {
+                          "arguments": [],
+                          "expression": {
+                            "argumentTypes": [],
+                            "expression": {
+                              "id": 2800,
+                              "name": "super",
+                              "nodeType": "Identifier",
+                              "overloadedDeclarations": [],
+                              "referencedDeclaration": 4294967271,
+                              "src": "2635:5:20",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_type$_t_super$_CustomTransparentProxy_$2838_$",
+                                "typeString": "type(contract super CustomTransparentProxy)"
+                              }
+                            },
+                            "id": 2802,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": false,
+                            "lValueRequested": false,
+                            "memberLocation": "2641:9:20",
+                            "memberName": "_fallback",
+                            "nodeType": "MemberAccess",
+                            "referencedDeclaration": 2137,
+                            "src": "2635:15:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_function_internal_nonpayable$__$returns$__$",
+                              "typeString": "function ()"
+                            }
+                          },
+                          "id": 2803,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "kind": "functionCall",
+                          "lValueRequested": false,
+                          "nameLocations": [],
+                          "names": [],
+                          "nodeType": "FunctionCall",
+                          "src": "2635:17:20",
+                          "tryCall": false,
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_tuple$__$",
+                            "typeString": "tuple()"
+                          }
+                        },
+                        "id": 2804,
+                        "nodeType": "ExpressionStatement",
+                        "src": "2635:17:20"
+                      }
+                    ]
+                  },
+                  "id": 2806,
+                  "nodeType": "IfStatement",
+                  "src": "2357:306:20",
+                  "trueBody": {
+                    "id": 2799,
+                    "nodeType": "Block",
+                    "src": "2390:225:20",
+                    "statements": [
+                      {
+                        "condition": {
+                          "commonType": {
+                            "typeIdentifier": "t_bytes4",
+                            "typeString": "bytes4"
+                          },
+                          "id": 2789,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "leftExpression": {
+                            "expression": {
+                              "id": 2784,
+                              "name": "msg",
+                              "nodeType": "Identifier",
+                              "overloadedDeclarations": [],
+                              "referencedDeclaration": 4294967281,
+                              "src": "2408:3:20",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_magic_message",
+                                "typeString": "msg"
+                              }
+                            },
+                            "id": 2785,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": false,
+                            "lValueRequested": false,
+                            "memberLocation": "2412:3:20",
+                            "memberName": "sig",
+                            "nodeType": "MemberAccess",
+                            "src": "2408:7:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_bytes4",
+                              "typeString": "bytes4"
+                            }
+                          },
+                          "nodeType": "BinaryOperation",
+                          "operator": "!=",
+                          "rightExpression": {
+                            "expression": {
+                              "expression": {
+                                "id": 2786,
+                                "name": "ITransparentUpgradeableProxy",
+                                "nodeType": "Identifier",
+                                "overloadedDeclarations": [],
+                                "referencedDeclaration": 2712,
+                                "src": "2419:28:20",
+                                "typeDescriptions": {
+                                  "typeIdentifier": "t_type$_t_contract$_ITransparentUpgradeableProxy_$2712_$",
+                                  "typeString": "type(contract ITransparentUpgradeableProxy)"
+                                }
+                              },
+                              "id": 2787,
+                              "isConstant": false,
+                              "isLValue": false,
+                              "isPure": true,
+                              "lValueRequested": false,
+                              "memberLocation": "2448:16:20",
+                              "memberName": "upgradeToAndCall",
+                              "nodeType": "MemberAccess",
+                              "referencedDeclaration": 2711,
+                              "src": "2419:45:20",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_function_declaration_payable$_t_address_$_t_bytes_calldata_ptr_$returns$__$",
+                                "typeString": "function ITransparentUpgradeableProxy.upgradeToAndCall(address,bytes calldata) payable"
+                              }
+                            },
+                            "id": 2788,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "lValueRequested": false,
+                            "memberLocation": "2465:8:20",
+                            "memberName": "selector",
+                            "nodeType": "MemberAccess",
+                            "src": "2419:54:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_bytes4",
+                              "typeString": "bytes4"
+                            }
+                          },
+                          "src": "2408:65:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bool",
+                            "typeString": "bool"
+                          }
+                        },
+                        "falseBody": {
+                          "id": 2797,
+                          "nodeType": "Block",
+                          "src": "2545:60:20",
+                          "statements": [
+                            {
+                              "expression": {
+                                "arguments": [],
+                                "expression": {
+                                  "argumentTypes": [],
+                                  "id": 2794,
+                                  "name": "_dispatchUpgradeToAndCall",
+                                  "nodeType": "Identifier",
+                                  "overloadedDeclarations": [],
+                                  "referencedDeclaration": 2837,
+                                  "src": "2563:25:20",
+                                  "typeDescriptions": {
+                                    "typeIdentifier": "t_function_internal_nonpayable$__$returns$__$",
+                                    "typeString": "function ()"
+                                  }
+                                },
+                                "id": 2795,
+                                "isConstant": false,
+                                "isLValue": false,
+                                "isPure": false,
+                                "kind": "functionCall",
+                                "lValueRequested": false,
+                                "nameLocations": [],
+                                "names": [],
+                                "nodeType": "FunctionCall",
+                                "src": "2563:27:20",
+                                "tryCall": false,
+                                "typeDescriptions": {
+                                  "typeIdentifier": "t_tuple$__$",
+                                  "typeString": "tuple()"
+                                }
+                              },
+                              "id": 2796,
+                              "nodeType": "ExpressionStatement",
+                              "src": "2563:27:20"
+                            }
+                          ]
+                        },
+                        "id": 2798,
+                        "nodeType": "IfStatement",
+                        "src": "2404:201:20",
+                        "trueBody": {
+                          "id": 2793,
+                          "nodeType": "Block",
+                          "src": "2475:64:20",
+                          "statements": [
+                            {
+                              "errorCall": {
+                                "arguments": [],
+                                "expression": {
+                                  "argumentTypes": [],
+                                  "id": 2790,
+                                  "name": "ProxyDeniedAdminAccess",
+                                  "nodeType": "Identifier",
+                                  "overloadedDeclarations": [],
+                                  "referencedDeclaration": 2720,
+                                  "src": "2500:22:20",
+                                  "typeDescriptions": {
+                                    "typeIdentifier": "t_function_error_pure$__$returns$__$",
+                                    "typeString": "function () pure"
+                                  }
+                                },
+                                "id": 2791,
+                                "isConstant": false,
+                                "isLValue": false,
+                                "isPure": false,
+                                "kind": "functionCall",
+                                "lValueRequested": false,
+                                "nameLocations": [],
+                                "names": [],
+                                "nodeType": "FunctionCall",
+                                "src": "2500:24:20",
+                                "tryCall": false,
+                                "typeDescriptions": {
+                                  "typeIdentifier": "t_tuple$__$",
+                                  "typeString": "tuple()"
+                                }
+                              },
+                              "id": 2792,
+                              "nodeType": "RevertStatement",
+                              "src": "2493:31:20"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "documentation": {
+              "id": 2775,
+              "nodeType": "StructuredDocumentation",
+              "src": "2164:131:20",
+              "text": " @dev If caller is the admin process the call internally, otherwise transparently fallback to the proxy behavior."
+            },
+            "id": 2808,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [],
+            "name": "_fallback",
+            "nameLocation": "2309:9:20",
+            "nodeType": "FunctionDefinition",
+            "overrides": {
+              "id": 2777,
+              "nodeType": "OverrideSpecifier",
+              "overrides": [],
+              "src": "2338:8:20"
+            },
+            "parameters": {
+              "id": 2776,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2318:2:20"
+            },
+            "returnParameters": {
+              "id": 2778,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2347:0:20"
+            },
+            "scope": 2838,
+            "src": "2300:369:20",
+            "stateMutability": "nonpayable",
+            "virtual": true,
+            "visibility": "internal"
+          },
+          {
+            "body": {
+              "id": 2836,
+              "nodeType": "Block",
+              "src": "2879:172:20",
+              "statements": [
+                {
+                  "assignments": [
+                    2813,
+                    2815
+                  ],
+                  "declarations": [
+                    {
+                      "constant": false,
+                      "id": 2813,
+                      "mutability": "mutable",
+                      "name": "newImplementation",
+                      "nameLocation": "2898:17:20",
+                      "nodeType": "VariableDeclaration",
+                      "scope": 2836,
+                      "src": "2890:25:20",
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      },
+                      "typeName": {
+                        "id": 2812,
+                        "name": "address",
+                        "nodeType": "ElementaryTypeName",
+                        "src": "2890:7:20",
+                        "stateMutability": "nonpayable",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      },
+                      "visibility": "internal"
+                    },
+                    {
+                      "constant": false,
+                      "id": 2815,
+                      "mutability": "mutable",
+                      "name": "data",
+                      "nameLocation": "2930:4:20",
+                      "nodeType": "VariableDeclaration",
+                      "scope": 2836,
+                      "src": "2917:17:20",
+                      "stateVariable": false,
+                      "storageLocation": "memory",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_bytes_memory_ptr",
+                        "typeString": "bytes"
+                      },
+                      "typeName": {
+                        "id": 2814,
+                        "name": "bytes",
+                        "nodeType": "ElementaryTypeName",
+                        "src": "2917:5:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bytes_storage_ptr",
+                          "typeString": "bytes"
+                        }
+                      },
+                      "visibility": "internal"
+                    }
+                  ],
+                  "id": 2828,
+                  "initialValue": {
+                    "arguments": [
+                      {
+                        "baseExpression": {
+                          "expression": {
+                            "id": 2818,
+                            "name": "msg",
+                            "nodeType": "Identifier",
+                            "overloadedDeclarations": [],
+                            "referencedDeclaration": 4294967281,
+                            "src": "2949:3:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_magic_message",
+                              "typeString": "msg"
+                            }
+                          },
+                          "id": 2819,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "memberLocation": "2953:4:20",
+                          "memberName": "data",
+                          "nodeType": "MemberAccess",
+                          "src": "2949:8:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bytes_calldata_ptr",
+                            "typeString": "bytes calldata"
+                          }
+                        },
+                        "id": 2821,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "nodeType": "IndexRangeAccess",
+                        "src": "2949:12:20",
+                        "startExpression": {
+                          "hexValue": "34",
+                          "id": 2820,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": true,
+                          "kind": "number",
+                          "lValueRequested": false,
+                          "nodeType": "Literal",
+                          "src": "2958:1:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_rational_4_by_1",
+                            "typeString": "int_const 4"
+                          },
+                          "value": "4"
+                        },
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bytes_calldata_ptr_slice",
+                          "typeString": "bytes calldata slice"
+                        }
+                      },
+                      {
+                        "components": [
+                          {
+                            "id": 2823,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "lValueRequested": false,
+                            "nodeType": "ElementaryTypeNameExpression",
+                            "src": "2964:7:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_type$_t_address_$",
+                              "typeString": "type(address)"
+                            },
+                            "typeName": {
+                              "id": 2822,
+                              "name": "address",
+                              "nodeType": "ElementaryTypeName",
+                              "src": "2964:7:20",
+                              "typeDescriptions": {}
+                            }
+                          },
+                          {
+                            "id": 2825,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "lValueRequested": false,
+                            "nodeType": "ElementaryTypeNameExpression",
+                            "src": "2973:5:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_type$_t_bytes_storage_ptr_$",
+                              "typeString": "type(bytes storage pointer)"
+                            },
+                            "typeName": {
+                              "id": 2824,
+                              "name": "bytes",
+                              "nodeType": "ElementaryTypeName",
+                              "src": "2973:5:20",
+                              "typeDescriptions": {}
+                            }
+                          }
+                        ],
+                        "id": 2826,
+                        "isConstant": false,
+                        "isInlineArray": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "lValueRequested": false,
+                        "nodeType": "TupleExpression",
+                        "src": "2963:16:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_tuple$_t_type$_t_address_$_$_t_type$_t_bytes_storage_ptr_$_$",
+                          "typeString": "tuple(type(address),type(bytes storage pointer))"
+                        }
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bytes_calldata_ptr_slice",
+                          "typeString": "bytes calldata slice"
+                        },
+                        {
+                          "typeIdentifier": "t_tuple$_t_type$_t_address_$_$_t_type$_t_bytes_storage_ptr_$_$",
+                          "typeString": "tuple(type(address),type(bytes storage pointer))"
+                        }
+                      ],
+                      "expression": {
+                        "id": 2816,
+                        "name": "abi",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 4294967295,
+                        "src": "2938:3:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_magic_abi",
+                          "typeString": "abi"
+                        }
+                      },
+                      "id": 2817,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": true,
+                      "lValueRequested": false,
+                      "memberLocation": "2942:6:20",
+                      "memberName": "decode",
+                      "nodeType": "MemberAccess",
+                      "src": "2938:10:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_abidecode_pure$__$returns$__$",
+                        "typeString": "function () pure"
+                      }
+                    },
+                    "id": 2827,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "2938:42:20",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$_t_address_payable_$_t_bytes_memory_ptr_$",
+                      "typeString": "tuple(address payable,bytes memory)"
+                    }
+                  },
+                  "nodeType": "VariableDeclarationStatement",
+                  "src": "2889:91:20"
+                },
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "id": 2832,
+                        "name": "newImplementation",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2813,
+                        "src": "3020:17:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      },
+                      {
+                        "id": 2833,
+                        "name": "data",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2815,
+                        "src": "3039:4:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bytes_memory_ptr",
+                          "typeString": "bytes memory"
+                        }
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        },
+                        {
+                          "typeIdentifier": "t_bytes_memory_ptr",
+                          "typeString": "bytes memory"
+                        }
+                      ],
+                      "expression": {
+                        "id": 2829,
+                        "name": "ERC1967Utils",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2110,
+                        "src": "2990:12:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_type$_t_contract$_ERC1967Utils_$2110_$",
+                          "typeString": "type(library ERC1967Utils)"
+                        }
+                      },
+                      "id": 2831,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "lValueRequested": false,
+                      "memberLocation": "3003:16:20",
+                      "memberName": "upgradeToAndCall",
+                      "nodeType": "MemberAccess",
+                      "referencedDeclaration": 1925,
+                      "src": "2990:29:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_internal_nonpayable$_t_address_$_t_bytes_memory_ptr_$returns$__$",
+                        "typeString": "function (address,bytes memory)"
+                      }
+                    },
+                    "id": 2834,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "2990:54:20",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 2835,
+                  "nodeType": "ExpressionStatement",
+                  "src": "2990:54:20"
+                }
+              ]
+            },
+            "documentation": {
+              "id": 2809,
+              "nodeType": "StructuredDocumentation",
+              "src": "2675:154:20",
+              "text": " @dev Upgrade the implementation of the proxy.\n Requirements:\n - If `data` is empty, `msg.value` must be zero."
+            },
+            "id": 2837,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [],
+            "name": "_dispatchUpgradeToAndCall",
+            "nameLocation": "2843:25:20",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2810,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2868:2:20"
+            },
+            "returnParameters": {
+              "id": 2811,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2879:0:20"
+            },
+            "scope": 2838,
+            "src": "2834:217:20",
+            "stateMutability": "nonpayable",
+            "virtual": false,
+            "visibility": "private"
+          }
+        ],
+        "scope": 2839,
+        "src": "592:2461:20",
+        "usedErrors": [
+          1836,
+          1841,
+          1849,
+          2270,
+          2563,
+          2720
+        ],
+        "usedEvents": [
+          1628,
+          1635
+        ]
+      }
+    ],
+    "src": "32:3022:20"
+  },
+  "legacyAST": {
+    "absolutePath": "contracts/CustomTransparentProxy.sol",
+    "exportedSymbols": {
+      "Address": [
+        2520
+      ],
+      "CustomTransparentProxy": [
+        2838
+      ],
+      "ERC1967Proxy": [
+        1816
+      ],
+      "ERC1967Utils": [
+        2110
+      ],
+      "IBeacon": [
+        2156
+      ],
+      "IERC1967": [
+        1641
+      ],
+      "ITransparentUpgradeableProxy": [
+        2712
+      ],
+      "Proxy": [
+        2146
+      ],
+      "StorageSlot": [
+        2696
+      ]
+    },
+    "id": 2839,
+    "license": "MIT",
+    "nodeType": "SourceUnit",
+    "nodes": [
+      {
+        "id": 2698,
+        "literals": [
+          "solidity",
+          "^",
+          "0.8",
+          ".22"
+        ],
+        "nodeType": "PragmaDirective",
+        "src": "32:24:20"
+      },
+      {
+        "absolutePath": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+        "file": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+        "id": 2699,
+        "nameLocation": "-1:-1:-1",
+        "nodeType": "ImportDirective",
+        "scope": 2839,
+        "sourceUnit": 2111,
+        "src": "58:64:20",
+        "symbolAliases": [],
+        "unitAlias": ""
+      },
+      {
+        "absolutePath": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+        "file": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+        "id": 2700,
+        "nameLocation": "-1:-1:-1",
+        "nodeType": "ImportDirective",
+        "scope": 2839,
+        "sourceUnit": 1817,
+        "src": "123:64:20",
+        "symbolAliases": [],
+        "unitAlias": ""
+      },
+      {
+        "absolutePath": "@openzeppelin/contracts/interfaces/IERC1967.sol",
+        "file": "@openzeppelin/contracts/interfaces/IERC1967.sol",
+        "id": 2701,
+        "nameLocation": "-1:-1:-1",
+        "nodeType": "ImportDirective",
+        "scope": 2839,
+        "sourceUnit": 1642,
+        "src": "188:57:20",
+        "symbolAliases": [],
+        "unitAlias": ""
+      },
+      {
+        "abstract": false,
+        "baseContracts": [
+          {
+            "baseName": {
+              "id": 2703,
+              "name": "IERC1967",
+              "nameLocations": [
+                "387:8:20"
+              ],
+              "nodeType": "IdentifierPath",
+              "referencedDeclaration": 1641,
+              "src": "387:8:20"
+            },
+            "id": 2704,
+            "nodeType": "InheritanceSpecifier",
+            "src": "387:8:20"
+          }
+        ],
+        "canonicalName": "ITransparentUpgradeableProxy",
+        "contractDependencies": [],
+        "contractKind": "interface",
+        "documentation": {
+          "id": 2702,
+          "nodeType": "StructuredDocumentation",
+          "src": "247:97:20",
+          "text": " @title CustomTransparentProxy\n/**\n @dev Interface for {TransparentUpgradeableProxy}"
+        },
+        "fullyImplemented": false,
+        "id": 2712,
+        "linearizedBaseContracts": [
+          2712,
+          1641
+        ],
+        "name": "ITransparentUpgradeableProxy",
+        "nameLocation": "355:28:20",
+        "nodeType": "ContractDefinition",
+        "nodes": [
+          {
+            "functionSelector": "4f1ef286",
+            "id": 2711,
+            "implemented": false,
+            "kind": "function",
+            "modifiers": [],
+            "name": "upgradeToAndCall",
+            "nameLocation": "411:16:20",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2709,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 2706,
+                  "mutability": "mutable",
+                  "name": "newImplementation",
+                  "nameLocation": "436:17:20",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2711,
+                  "src": "428:25:20",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 2705,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "428:7:20",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 2708,
+                  "mutability": "mutable",
+                  "name": "data",
+                  "nameLocation": "470:4:20",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2711,
+                  "src": "455:19:20",
+                  "stateVariable": false,
+                  "storageLocation": "calldata",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bytes_calldata_ptr",
+                    "typeString": "bytes"
+                  },
+                  "typeName": {
+                    "id": 2707,
+                    "name": "bytes",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "455:5:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes_storage_ptr",
+                      "typeString": "bytes"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "427:48:20"
+            },
+            "returnParameters": {
+              "id": 2710,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "492:0:20"
+            },
+            "scope": 2712,
+            "src": "402:91:20",
+            "stateMutability": "payable",
+            "virtual": false,
+            "visibility": "external"
+          }
+        ],
+        "scope": 2839,
+        "src": "345:150:20",
+        "usedErrors": [],
+        "usedEvents": [
+          1628,
+          1635,
+          1640
+        ]
+      },
+      {
+        "abstract": false,
+        "baseContracts": [
+          {
+            "baseName": {
+              "id": 2714,
+              "name": "ERC1967Proxy",
+              "nameLocations": [
+                "627:12:20"
+              ],
+              "nodeType": "IdentifierPath",
+              "referencedDeclaration": 1816,
+              "src": "627:12:20"
+            },
+            "id": 2715,
+            "nodeType": "InheritanceSpecifier",
+            "src": "627:12:20"
+          }
+        ],
+        "canonicalName": "CustomTransparentProxy",
+        "contractDependencies": [],
+        "contractKind": "contract",
+        "documentation": {
+          "id": 2713,
+          "nodeType": "StructuredDocumentation",
+          "src": "497:94:20",
+          "text": " @dev Custom TransparentUpgradeableProxy that accepts an existing ProxyAdmin address"
+        },
+        "fullyImplemented": true,
+        "id": 2838,
+        "linearizedBaseContracts": [
+          2838,
+          1816,
+          2146
+        ],
+        "name": "CustomTransparentProxy",
+        "nameLocation": "601:22:20",
+        "nodeType": "ContractDefinition",
+        "nodes": [
+          {
+            "constant": false,
+            "id": 2717,
+            "mutability": "immutable",
+            "name": "_admin",
+            "nameLocation": "759:6:20",
+            "nodeType": "VariableDeclaration",
+            "scope": 2838,
+            "src": "733:32:20",
+            "stateVariable": true,
+            "storageLocation": "default",
+            "typeDescriptions": {
+              "typeIdentifier": "t_address",
+              "typeString": "address"
+            },
+            "typeName": {
+              "id": 2716,
+              "name": "address",
+              "nodeType": "ElementaryTypeName",
+              "src": "733:7:20",
+              "stateMutability": "nonpayable",
+              "typeDescriptions": {
+                "typeIdentifier": "t_address",
+                "typeString": "address"
+              }
+            },
+            "visibility": "private"
+          },
+          {
+            "documentation": {
+              "id": 2718,
+              "nodeType": "StructuredDocumentation",
+              "src": "772:102:20",
+              "text": " @dev The proxy caller is the current admin, and can't fallback to the proxy target."
+            },
+            "errorSelector": "d2b576ec",
+            "id": 2720,
+            "name": "ProxyDeniedAdminAccess",
+            "nameLocation": "885:22:20",
+            "nodeType": "ErrorDefinition",
+            "parameters": {
+              "id": 2719,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "907:2:20"
+            },
+            "src": "879:31:20"
+          },
+          {
+            "body": {
+              "id": 2764,
+              "nodeType": "Block",
+              "src": "1615:383:20",
+              "statements": [
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "commonType": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        },
+                        "id": 2740,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "leftExpression": {
+                          "id": 2735,
+                          "name": "admin",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 2725,
+                          "src": "1678:5:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          }
+                        },
+                        "nodeType": "BinaryOperation",
+                        "operator": "!=",
+                        "rightExpression": {
+                          "arguments": [
+                            {
+                              "hexValue": "30",
+                              "id": 2738,
+                              "isConstant": false,
+                              "isLValue": false,
+                              "isPure": true,
+                              "kind": "number",
+                              "lValueRequested": false,
+                              "nodeType": "Literal",
+                              "src": "1695:1:20",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_rational_0_by_1",
+                                "typeString": "int_const 0"
+                              },
+                              "value": "0"
+                            }
+                          ],
+                          "expression": {
+                            "argumentTypes": [
+                              {
+                                "typeIdentifier": "t_rational_0_by_1",
+                                "typeString": "int_const 0"
+                              }
+                            ],
+                            "id": 2737,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "lValueRequested": false,
+                            "nodeType": "ElementaryTypeNameExpression",
+                            "src": "1687:7:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_type$_t_address_$",
+                              "typeString": "type(address)"
+                            },
+                            "typeName": {
+                              "id": 2736,
+                              "name": "address",
+                              "nodeType": "ElementaryTypeName",
+                              "src": "1687:7:20",
+                              "typeDescriptions": {}
+                            }
+                          },
+                          "id": 2739,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": true,
+                          "kind": "typeConversion",
+                          "lValueRequested": false,
+                          "nameLocations": [],
+                          "names": [],
+                          "nodeType": "FunctionCall",
+                          "src": "1687:10:20",
+                          "tryCall": false,
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_address",
+                            "typeString": "address"
+                          }
+                        },
+                        "src": "1678:19:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      },
+                      {
+                        "hexValue": "437573746f6d5472616e73706172656e7450726f78793a2061646d696e206973207a65726f2061646472657373",
+                        "id": 2741,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "kind": "string",
+                        "lValueRequested": false,
+                        "nodeType": "Literal",
+                        "src": "1699:47:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_stringliteral_b467908ca0fc041dbd1a40717637a0247122117e37f2f11fb53661f0bef80610",
+                          "typeString": "literal_string \"CustomTransparentProxy: admin is zero address\""
+                        },
+                        "value": "CustomTransparentProxy: admin is zero address"
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        {
+                          "typeIdentifier": "t_stringliteral_b467908ca0fc041dbd1a40717637a0247122117e37f2f11fb53661f0bef80610",
+                          "typeString": "literal_string \"CustomTransparentProxy: admin is zero address\""
+                        }
+                      ],
+                      "id": 2734,
+                      "name": "require",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [
+                        4294967278,
+                        4294967278
+                      ],
+                      "referencedDeclaration": 4294967278,
+                      "src": "1670:7:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+                        "typeString": "function (bool,string memory) pure"
+                      }
+                    },
+                    "id": 2742,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "1670:77:20",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 2743,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1670:77:20"
+                },
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "commonType": {
+                          "typeIdentifier": "t_uint256",
+                          "typeString": "uint256"
+                        },
+                        "id": 2749,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "leftExpression": {
+                          "expression": {
+                            "expression": {
+                              "id": 2745,
+                              "name": "admin",
+                              "nodeType": "Identifier",
+                              "overloadedDeclarations": [],
+                              "referencedDeclaration": 2725,
+                              "src": "1765:5:20",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_address",
+                                "typeString": "address"
+                              }
+                            },
+                            "id": 2746,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": false,
+                            "lValueRequested": false,
+                            "memberLocation": "1771:4:20",
+                            "memberName": "code",
+                            "nodeType": "MemberAccess",
+                            "src": "1765:10:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_bytes_memory_ptr",
+                              "typeString": "bytes memory"
+                            }
+                          },
+                          "id": 2747,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "memberLocation": "1776:6:20",
+                          "memberName": "length",
+                          "nodeType": "MemberAccess",
+                          "src": "1765:17:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_uint256",
+                            "typeString": "uint256"
+                          }
+                        },
+                        "nodeType": "BinaryOperation",
+                        "operator": ">",
+                        "rightExpression": {
+                          "hexValue": "30",
+                          "id": 2748,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": true,
+                          "kind": "number",
+                          "lValueRequested": false,
+                          "nodeType": "Literal",
+                          "src": "1785:1:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_rational_0_by_1",
+                            "typeString": "int_const 0"
+                          },
+                          "value": "0"
+                        },
+                        "src": "1765:21:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        }
+                      },
+                      {
+                        "hexValue": "437573746f6d5472616e73706172656e7450726f78793a2061646d696e206d757374206265206120636f6e7472616374",
+                        "id": 2750,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "kind": "string",
+                        "lValueRequested": false,
+                        "nodeType": "Literal",
+                        "src": "1788:50:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_stringliteral_0125e03ccdfcd92438b691949dd3b1d2dba028b179cacf54b36852d977816cf0",
+                          "typeString": "literal_string \"CustomTransparentProxy: admin must be a contract\""
+                        },
+                        "value": "CustomTransparentProxy: admin must be a contract"
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bool",
+                          "typeString": "bool"
+                        },
+                        {
+                          "typeIdentifier": "t_stringliteral_0125e03ccdfcd92438b691949dd3b1d2dba028b179cacf54b36852d977816cf0",
+                          "typeString": "literal_string \"CustomTransparentProxy: admin must be a contract\""
+                        }
+                      ],
+                      "id": 2744,
+                      "name": "require",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [
+                        4294967278,
+                        4294967278
+                      ],
+                      "referencedDeclaration": 4294967278,
+                      "src": "1757:7:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
+                        "typeString": "function (bool,string memory) pure"
+                      }
+                    },
+                    "id": 2751,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "1757:82:20",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 2752,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1757:82:20"
+                },
+                {
+                  "expression": {
+                    "id": 2755,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "leftHandSide": {
+                      "id": 2753,
+                      "name": "_admin",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 2717,
+                      "src": "1850:6:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      }
+                    },
+                    "nodeType": "Assignment",
+                    "operator": "=",
+                    "rightHandSide": {
+                      "id": 2754,
+                      "name": "admin",
+                      "nodeType": "Identifier",
+                      "overloadedDeclarations": [],
+                      "referencedDeclaration": 2725,
+                      "src": "1859:5:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      }
+                    },
+                    "src": "1850:14:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "id": 2756,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1850:14:20"
+                },
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "arguments": [],
+                        "expression": {
+                          "argumentTypes": [],
+                          "id": 2760,
+                          "name": "_proxyAdmin",
+                          "nodeType": "Identifier",
+                          "overloadedDeclarations": [],
+                          "referencedDeclaration": 2774,
+                          "src": "1977:11:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_function_internal_view$__$returns$_t_address_$",
+                            "typeString": "function () view returns (address)"
+                          }
+                        },
+                        "id": 2761,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "kind": "functionCall",
+                        "lValueRequested": false,
+                        "nameLocations": [],
+                        "names": [],
+                        "nodeType": "FunctionCall",
+                        "src": "1977:13:20",
+                        "tryCall": false,
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      ],
+                      "expression": {
+                        "id": 2757,
+                        "name": "ERC1967Utils",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2110,
+                        "src": "1952:12:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_type$_t_contract$_ERC1967Utils_$2110_$",
+                          "typeString": "type(library ERC1967Utils)"
+                        }
+                      },
+                      "id": 2759,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "lValueRequested": false,
+                      "memberLocation": "1965:11:20",
+                      "memberName": "changeAdmin",
+                      "nodeType": "MemberAccess",
+                      "referencedDeclaration": 1992,
+                      "src": "1952:24:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_internal_nonpayable$_t_address_$returns$__$",
+                        "typeString": "function (address)"
+                      }
+                    },
+                    "id": 2762,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "1952:39:20",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 2763,
+                  "nodeType": "ExpressionStatement",
+                  "src": "1952:39:20"
+                }
+              ]
+            },
+            "documentation": {
+              "id": 2721,
+              "nodeType": "StructuredDocumentation",
+              "src": "916:565:20",
+              "text": " @dev Initializes an upgradeable proxy managed by an EXISTING ProxyAdmin instance at `admin`,\n backed by the implementation at `_logic`, and optionally initialized with `_data`.\n @param _logic Address of the implementation contract\n @param admin Address of the existing ProxyAdmin contract (must be already deployed)\n @param _data Initialization data for the implementation\n Requirements:\n - `_logic` must be a contract address\n - `admin` must be a contract address (the deployed ProxyAdmin)"
+            },
+            "id": 2765,
+            "implemented": true,
+            "kind": "constructor",
+            "modifiers": [
+              {
+                "arguments": [
+                  {
+                    "id": 2730,
+                    "name": "_logic",
+                    "nodeType": "Identifier",
+                    "overloadedDeclarations": [],
+                    "referencedDeclaration": 2723,
+                    "src": "1600:6:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  {
+                    "id": 2731,
+                    "name": "_data",
+                    "nodeType": "Identifier",
+                    "overloadedDeclarations": [],
+                    "referencedDeclaration": 2727,
+                    "src": "1608:5:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes_memory_ptr",
+                      "typeString": "bytes memory"
+                    }
+                  }
+                ],
+                "id": 2732,
+                "kind": "baseConstructorSpecifier",
+                "modifierName": {
+                  "id": 2729,
+                  "name": "ERC1967Proxy",
+                  "nameLocations": [
+                    "1587:12:20"
+                  ],
+                  "nodeType": "IdentifierPath",
+                  "referencedDeclaration": 1816,
+                  "src": "1587:12:20"
+                },
+                "nodeType": "ModifierInvocation",
+                "src": "1587:27:20"
+              }
+            ],
+            "name": "",
+            "nameLocation": "-1:-1:-1",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2728,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 2723,
+                  "mutability": "mutable",
+                  "name": "_logic",
+                  "nameLocation": "1515:6:20",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2765,
+                  "src": "1507:14:20",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 2722,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "1507:7:20",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 2725,
+                  "mutability": "mutable",
+                  "name": "admin",
+                  "nameLocation": "1539:5:20",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2765,
+                  "src": "1531:13:20",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 2724,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "1531:7:20",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                },
+                {
+                  "constant": false,
+                  "id": 2727,
+                  "mutability": "mutable",
+                  "name": "_data",
+                  "nameLocation": "1567:5:20",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2765,
+                  "src": "1554:18:20",
+                  "stateVariable": false,
+                  "storageLocation": "memory",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_bytes_memory_ptr",
+                    "typeString": "bytes"
+                  },
+                  "typeName": {
+                    "id": 2726,
+                    "name": "bytes",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "1554:5:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bytes_storage_ptr",
+                      "typeString": "bytes"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "1497:81:20"
+            },
+            "returnParameters": {
+              "id": 2733,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "1615:0:20"
+            },
+            "scope": 2838,
+            "src": "1486:512:20",
+            "stateMutability": "payable",
+            "virtual": false,
+            "visibility": "public"
+          },
+          {
+            "body": {
+              "id": 2773,
+              "nodeType": "Block",
+              "src": "2128:30:20",
+              "statements": [
+                {
+                  "expression": {
+                    "id": 2771,
+                    "name": "_admin",
+                    "nodeType": "Identifier",
+                    "overloadedDeclarations": [],
+                    "referencedDeclaration": 2717,
+                    "src": "2145:6:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "functionReturnParameters": 2770,
+                  "id": 2772,
+                  "nodeType": "Return",
+                  "src": "2138:13:20"
+                }
+              ]
+            },
+            "documentation": {
+              "id": 2766,
+              "nodeType": "StructuredDocumentation",
+              "src": "2004:56:20",
+              "text": " @dev Returns the admin of this proxy."
+            },
+            "id": 2774,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [],
+            "name": "_proxyAdmin",
+            "nameLocation": "2074:11:20",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2767,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2085:2:20"
+            },
+            "returnParameters": {
+              "id": 2770,
+              "nodeType": "ParameterList",
+              "parameters": [
+                {
+                  "constant": false,
+                  "id": 2769,
+                  "mutability": "mutable",
+                  "name": "",
+                  "nameLocation": "-1:-1:-1",
+                  "nodeType": "VariableDeclaration",
+                  "scope": 2774,
+                  "src": "2119:7:20",
+                  "stateVariable": false,
+                  "storageLocation": "default",
+                  "typeDescriptions": {
+                    "typeIdentifier": "t_address",
+                    "typeString": "address"
+                  },
+                  "typeName": {
+                    "id": 2768,
+                    "name": "address",
+                    "nodeType": "ElementaryTypeName",
+                    "src": "2119:7:20",
+                    "stateMutability": "nonpayable",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    }
+                  },
+                  "visibility": "internal"
+                }
+              ],
+              "src": "2118:9:20"
+            },
+            "scope": 2838,
+            "src": "2065:93:20",
+            "stateMutability": "view",
+            "virtual": true,
+            "visibility": "internal"
+          },
+          {
+            "baseFunctions": [
+              2137
+            ],
+            "body": {
+              "id": 2807,
+              "nodeType": "Block",
+              "src": "2347:322:20",
+              "statements": [
+                {
+                  "condition": {
+                    "commonType": {
+                      "typeIdentifier": "t_address",
+                      "typeString": "address"
+                    },
+                    "id": 2783,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "lValueRequested": false,
+                    "leftExpression": {
+                      "expression": {
+                        "id": 2779,
+                        "name": "msg",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 4294967281,
+                        "src": "2361:3:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_magic_message",
+                          "typeString": "msg"
+                        }
+                      },
+                      "id": 2780,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "lValueRequested": false,
+                      "memberLocation": "2365:6:20",
+                      "memberName": "sender",
+                      "nodeType": "MemberAccess",
+                      "src": "2361:10:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      }
+                    },
+                    "nodeType": "BinaryOperation",
+                    "operator": "==",
+                    "rightExpression": {
+                      "arguments": [],
+                      "expression": {
+                        "argumentTypes": [],
+                        "id": 2781,
+                        "name": "_proxyAdmin",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2774,
+                        "src": "2375:11:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_function_internal_view$__$returns$_t_address_$",
+                          "typeString": "function () view returns (address)"
+                        }
+                      },
+                      "id": 2782,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "kind": "functionCall",
+                      "lValueRequested": false,
+                      "nameLocations": [],
+                      "names": [],
+                      "nodeType": "FunctionCall",
+                      "src": "2375:13:20",
+                      "tryCall": false,
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      }
+                    },
+                    "src": "2361:27:20",
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_bool",
+                      "typeString": "bool"
+                    }
+                  },
+                  "falseBody": {
+                    "id": 2805,
+                    "nodeType": "Block",
+                    "src": "2621:42:20",
+                    "statements": [
+                      {
+                        "expression": {
+                          "arguments": [],
+                          "expression": {
+                            "argumentTypes": [],
+                            "expression": {
+                              "id": 2800,
+                              "name": "super",
+                              "nodeType": "Identifier",
+                              "overloadedDeclarations": [],
+                              "referencedDeclaration": 4294967271,
+                              "src": "2635:5:20",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_type$_t_super$_CustomTransparentProxy_$2838_$",
+                                "typeString": "type(contract super CustomTransparentProxy)"
+                              }
+                            },
+                            "id": 2802,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": false,
+                            "lValueRequested": false,
+                            "memberLocation": "2641:9:20",
+                            "memberName": "_fallback",
+                            "nodeType": "MemberAccess",
+                            "referencedDeclaration": 2137,
+                            "src": "2635:15:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_function_internal_nonpayable$__$returns$__$",
+                              "typeString": "function ()"
+                            }
+                          },
+                          "id": 2803,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "kind": "functionCall",
+                          "lValueRequested": false,
+                          "nameLocations": [],
+                          "names": [],
+                          "nodeType": "FunctionCall",
+                          "src": "2635:17:20",
+                          "tryCall": false,
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_tuple$__$",
+                            "typeString": "tuple()"
+                          }
+                        },
+                        "id": 2804,
+                        "nodeType": "ExpressionStatement",
+                        "src": "2635:17:20"
+                      }
+                    ]
+                  },
+                  "id": 2806,
+                  "nodeType": "IfStatement",
+                  "src": "2357:306:20",
+                  "trueBody": {
+                    "id": 2799,
+                    "nodeType": "Block",
+                    "src": "2390:225:20",
+                    "statements": [
+                      {
+                        "condition": {
+                          "commonType": {
+                            "typeIdentifier": "t_bytes4",
+                            "typeString": "bytes4"
+                          },
+                          "id": 2789,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "leftExpression": {
+                            "expression": {
+                              "id": 2784,
+                              "name": "msg",
+                              "nodeType": "Identifier",
+                              "overloadedDeclarations": [],
+                              "referencedDeclaration": 4294967281,
+                              "src": "2408:3:20",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_magic_message",
+                                "typeString": "msg"
+                              }
+                            },
+                            "id": 2785,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": false,
+                            "lValueRequested": false,
+                            "memberLocation": "2412:3:20",
+                            "memberName": "sig",
+                            "nodeType": "MemberAccess",
+                            "src": "2408:7:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_bytes4",
+                              "typeString": "bytes4"
+                            }
+                          },
+                          "nodeType": "BinaryOperation",
+                          "operator": "!=",
+                          "rightExpression": {
+                            "expression": {
+                              "expression": {
+                                "id": 2786,
+                                "name": "ITransparentUpgradeableProxy",
+                                "nodeType": "Identifier",
+                                "overloadedDeclarations": [],
+                                "referencedDeclaration": 2712,
+                                "src": "2419:28:20",
+                                "typeDescriptions": {
+                                  "typeIdentifier": "t_type$_t_contract$_ITransparentUpgradeableProxy_$2712_$",
+                                  "typeString": "type(contract ITransparentUpgradeableProxy)"
+                                }
+                              },
+                              "id": 2787,
+                              "isConstant": false,
+                              "isLValue": false,
+                              "isPure": true,
+                              "lValueRequested": false,
+                              "memberLocation": "2448:16:20",
+                              "memberName": "upgradeToAndCall",
+                              "nodeType": "MemberAccess",
+                              "referencedDeclaration": 2711,
+                              "src": "2419:45:20",
+                              "typeDescriptions": {
+                                "typeIdentifier": "t_function_declaration_payable$_t_address_$_t_bytes_calldata_ptr_$returns$__$",
+                                "typeString": "function ITransparentUpgradeableProxy.upgradeToAndCall(address,bytes calldata) payable"
+                              }
+                            },
+                            "id": 2788,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "lValueRequested": false,
+                            "memberLocation": "2465:8:20",
+                            "memberName": "selector",
+                            "nodeType": "MemberAccess",
+                            "src": "2419:54:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_bytes4",
+                              "typeString": "bytes4"
+                            }
+                          },
+                          "src": "2408:65:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bool",
+                            "typeString": "bool"
+                          }
+                        },
+                        "falseBody": {
+                          "id": 2797,
+                          "nodeType": "Block",
+                          "src": "2545:60:20",
+                          "statements": [
+                            {
+                              "expression": {
+                                "arguments": [],
+                                "expression": {
+                                  "argumentTypes": [],
+                                  "id": 2794,
+                                  "name": "_dispatchUpgradeToAndCall",
+                                  "nodeType": "Identifier",
+                                  "overloadedDeclarations": [],
+                                  "referencedDeclaration": 2837,
+                                  "src": "2563:25:20",
+                                  "typeDescriptions": {
+                                    "typeIdentifier": "t_function_internal_nonpayable$__$returns$__$",
+                                    "typeString": "function ()"
+                                  }
+                                },
+                                "id": 2795,
+                                "isConstant": false,
+                                "isLValue": false,
+                                "isPure": false,
+                                "kind": "functionCall",
+                                "lValueRequested": false,
+                                "nameLocations": [],
+                                "names": [],
+                                "nodeType": "FunctionCall",
+                                "src": "2563:27:20",
+                                "tryCall": false,
+                                "typeDescriptions": {
+                                  "typeIdentifier": "t_tuple$__$",
+                                  "typeString": "tuple()"
+                                }
+                              },
+                              "id": 2796,
+                              "nodeType": "ExpressionStatement",
+                              "src": "2563:27:20"
+                            }
+                          ]
+                        },
+                        "id": 2798,
+                        "nodeType": "IfStatement",
+                        "src": "2404:201:20",
+                        "trueBody": {
+                          "id": 2793,
+                          "nodeType": "Block",
+                          "src": "2475:64:20",
+                          "statements": [
+                            {
+                              "errorCall": {
+                                "arguments": [],
+                                "expression": {
+                                  "argumentTypes": [],
+                                  "id": 2790,
+                                  "name": "ProxyDeniedAdminAccess",
+                                  "nodeType": "Identifier",
+                                  "overloadedDeclarations": [],
+                                  "referencedDeclaration": 2720,
+                                  "src": "2500:22:20",
+                                  "typeDescriptions": {
+                                    "typeIdentifier": "t_function_error_pure$__$returns$__$",
+                                    "typeString": "function () pure"
+                                  }
+                                },
+                                "id": 2791,
+                                "isConstant": false,
+                                "isLValue": false,
+                                "isPure": false,
+                                "kind": "functionCall",
+                                "lValueRequested": false,
+                                "nameLocations": [],
+                                "names": [],
+                                "nodeType": "FunctionCall",
+                                "src": "2500:24:20",
+                                "tryCall": false,
+                                "typeDescriptions": {
+                                  "typeIdentifier": "t_tuple$__$",
+                                  "typeString": "tuple()"
+                                }
+                              },
+                              "id": 2792,
+                              "nodeType": "RevertStatement",
+                              "src": "2493:31:20"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "documentation": {
+              "id": 2775,
+              "nodeType": "StructuredDocumentation",
+              "src": "2164:131:20",
+              "text": " @dev If caller is the admin process the call internally, otherwise transparently fallback to the proxy behavior."
+            },
+            "id": 2808,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [],
+            "name": "_fallback",
+            "nameLocation": "2309:9:20",
+            "nodeType": "FunctionDefinition",
+            "overrides": {
+              "id": 2777,
+              "nodeType": "OverrideSpecifier",
+              "overrides": [],
+              "src": "2338:8:20"
+            },
+            "parameters": {
+              "id": 2776,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2318:2:20"
+            },
+            "returnParameters": {
+              "id": 2778,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2347:0:20"
+            },
+            "scope": 2838,
+            "src": "2300:369:20",
+            "stateMutability": "nonpayable",
+            "virtual": true,
+            "visibility": "internal"
+          },
+          {
+            "body": {
+              "id": 2836,
+              "nodeType": "Block",
+              "src": "2879:172:20",
+              "statements": [
+                {
+                  "assignments": [
+                    2813,
+                    2815
+                  ],
+                  "declarations": [
+                    {
+                      "constant": false,
+                      "id": 2813,
+                      "mutability": "mutable",
+                      "name": "newImplementation",
+                      "nameLocation": "2898:17:20",
+                      "nodeType": "VariableDeclaration",
+                      "scope": 2836,
+                      "src": "2890:25:20",
+                      "stateVariable": false,
+                      "storageLocation": "default",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_address",
+                        "typeString": "address"
+                      },
+                      "typeName": {
+                        "id": 2812,
+                        "name": "address",
+                        "nodeType": "ElementaryTypeName",
+                        "src": "2890:7:20",
+                        "stateMutability": "nonpayable",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      },
+                      "visibility": "internal"
+                    },
+                    {
+                      "constant": false,
+                      "id": 2815,
+                      "mutability": "mutable",
+                      "name": "data",
+                      "nameLocation": "2930:4:20",
+                      "nodeType": "VariableDeclaration",
+                      "scope": 2836,
+                      "src": "2917:17:20",
+                      "stateVariable": false,
+                      "storageLocation": "memory",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_bytes_memory_ptr",
+                        "typeString": "bytes"
+                      },
+                      "typeName": {
+                        "id": 2814,
+                        "name": "bytes",
+                        "nodeType": "ElementaryTypeName",
+                        "src": "2917:5:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bytes_storage_ptr",
+                          "typeString": "bytes"
+                        }
+                      },
+                      "visibility": "internal"
+                    }
+                  ],
+                  "id": 2828,
+                  "initialValue": {
+                    "arguments": [
+                      {
+                        "baseExpression": {
+                          "expression": {
+                            "id": 2818,
+                            "name": "msg",
+                            "nodeType": "Identifier",
+                            "overloadedDeclarations": [],
+                            "referencedDeclaration": 4294967281,
+                            "src": "2949:3:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_magic_message",
+                              "typeString": "msg"
+                            }
+                          },
+                          "id": 2819,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": false,
+                          "lValueRequested": false,
+                          "memberLocation": "2953:4:20",
+                          "memberName": "data",
+                          "nodeType": "MemberAccess",
+                          "src": "2949:8:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_bytes_calldata_ptr",
+                            "typeString": "bytes calldata"
+                          }
+                        },
+                        "id": 2821,
+                        "isConstant": false,
+                        "isLValue": false,
+                        "isPure": false,
+                        "lValueRequested": false,
+                        "nodeType": "IndexRangeAccess",
+                        "src": "2949:12:20",
+                        "startExpression": {
+                          "hexValue": "34",
+                          "id": 2820,
+                          "isConstant": false,
+                          "isLValue": false,
+                          "isPure": true,
+                          "kind": "number",
+                          "lValueRequested": false,
+                          "nodeType": "Literal",
+                          "src": "2958:1:20",
+                          "typeDescriptions": {
+                            "typeIdentifier": "t_rational_4_by_1",
+                            "typeString": "int_const 4"
+                          },
+                          "value": "4"
+                        },
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bytes_calldata_ptr_slice",
+                          "typeString": "bytes calldata slice"
+                        }
+                      },
+                      {
+                        "components": [
+                          {
+                            "id": 2823,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "lValueRequested": false,
+                            "nodeType": "ElementaryTypeNameExpression",
+                            "src": "2964:7:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_type$_t_address_$",
+                              "typeString": "type(address)"
+                            },
+                            "typeName": {
+                              "id": 2822,
+                              "name": "address",
+                              "nodeType": "ElementaryTypeName",
+                              "src": "2964:7:20",
+                              "typeDescriptions": {}
+                            }
+                          },
+                          {
+                            "id": 2825,
+                            "isConstant": false,
+                            "isLValue": false,
+                            "isPure": true,
+                            "lValueRequested": false,
+                            "nodeType": "ElementaryTypeNameExpression",
+                            "src": "2973:5:20",
+                            "typeDescriptions": {
+                              "typeIdentifier": "t_type$_t_bytes_storage_ptr_$",
+                              "typeString": "type(bytes storage pointer)"
+                            },
+                            "typeName": {
+                              "id": 2824,
+                              "name": "bytes",
+                              "nodeType": "ElementaryTypeName",
+                              "src": "2973:5:20",
+                              "typeDescriptions": {}
+                            }
+                          }
+                        ],
+                        "id": 2826,
+                        "isConstant": false,
+                        "isInlineArray": false,
+                        "isLValue": false,
+                        "isPure": true,
+                        "lValueRequested": false,
+                        "nodeType": "TupleExpression",
+                        "src": "2963:16:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_tuple$_t_type$_t_address_$_$_t_type$_t_bytes_storage_ptr_$_$",
+                          "typeString": "tuple(type(address),type(bytes storage pointer))"
+                        }
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_bytes_calldata_ptr_slice",
+                          "typeString": "bytes calldata slice"
+                        },
+                        {
+                          "typeIdentifier": "t_tuple$_t_type$_t_address_$_$_t_type$_t_bytes_storage_ptr_$_$",
+                          "typeString": "tuple(type(address),type(bytes storage pointer))"
+                        }
+                      ],
+                      "expression": {
+                        "id": 2816,
+                        "name": "abi",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 4294967295,
+                        "src": "2938:3:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_magic_abi",
+                          "typeString": "abi"
+                        }
+                      },
+                      "id": 2817,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": true,
+                      "lValueRequested": false,
+                      "memberLocation": "2942:6:20",
+                      "memberName": "decode",
+                      "nodeType": "MemberAccess",
+                      "src": "2938:10:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_abidecode_pure$__$returns$__$",
+                        "typeString": "function () pure"
+                      }
+                    },
+                    "id": 2827,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "2938:42:20",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$_t_address_payable_$_t_bytes_memory_ptr_$",
+                      "typeString": "tuple(address payable,bytes memory)"
+                    }
+                  },
+                  "nodeType": "VariableDeclarationStatement",
+                  "src": "2889:91:20"
+                },
+                {
+                  "expression": {
+                    "arguments": [
+                      {
+                        "id": 2832,
+                        "name": "newImplementation",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2813,
+                        "src": "3020:17:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        }
+                      },
+                      {
+                        "id": 2833,
+                        "name": "data",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2815,
+                        "src": "3039:4:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_bytes_memory_ptr",
+                          "typeString": "bytes memory"
+                        }
+                      }
+                    ],
+                    "expression": {
+                      "argumentTypes": [
+                        {
+                          "typeIdentifier": "t_address",
+                          "typeString": "address"
+                        },
+                        {
+                          "typeIdentifier": "t_bytes_memory_ptr",
+                          "typeString": "bytes memory"
+                        }
+                      ],
+                      "expression": {
+                        "id": 2829,
+                        "name": "ERC1967Utils",
+                        "nodeType": "Identifier",
+                        "overloadedDeclarations": [],
+                        "referencedDeclaration": 2110,
+                        "src": "2990:12:20",
+                        "typeDescriptions": {
+                          "typeIdentifier": "t_type$_t_contract$_ERC1967Utils_$2110_$",
+                          "typeString": "type(library ERC1967Utils)"
+                        }
+                      },
+                      "id": 2831,
+                      "isConstant": false,
+                      "isLValue": false,
+                      "isPure": false,
+                      "lValueRequested": false,
+                      "memberLocation": "3003:16:20",
+                      "memberName": "upgradeToAndCall",
+                      "nodeType": "MemberAccess",
+                      "referencedDeclaration": 1925,
+                      "src": "2990:29:20",
+                      "typeDescriptions": {
+                        "typeIdentifier": "t_function_internal_nonpayable$_t_address_$_t_bytes_memory_ptr_$returns$__$",
+                        "typeString": "function (address,bytes memory)"
+                      }
+                    },
+                    "id": 2834,
+                    "isConstant": false,
+                    "isLValue": false,
+                    "isPure": false,
+                    "kind": "functionCall",
+                    "lValueRequested": false,
+                    "nameLocations": [],
+                    "names": [],
+                    "nodeType": "FunctionCall",
+                    "src": "2990:54:20",
+                    "tryCall": false,
+                    "typeDescriptions": {
+                      "typeIdentifier": "t_tuple$__$",
+                      "typeString": "tuple()"
+                    }
+                  },
+                  "id": 2835,
+                  "nodeType": "ExpressionStatement",
+                  "src": "2990:54:20"
+                }
+              ]
+            },
+            "documentation": {
+              "id": 2809,
+              "nodeType": "StructuredDocumentation",
+              "src": "2675:154:20",
+              "text": " @dev Upgrade the implementation of the proxy.\n Requirements:\n - If `data` is empty, `msg.value` must be zero."
+            },
+            "id": 2837,
+            "implemented": true,
+            "kind": "function",
+            "modifiers": [],
+            "name": "_dispatchUpgradeToAndCall",
+            "nameLocation": "2843:25:20",
+            "nodeType": "FunctionDefinition",
+            "parameters": {
+              "id": 2810,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2868:2:20"
+            },
+            "returnParameters": {
+              "id": 2811,
+              "nodeType": "ParameterList",
+              "parameters": [],
+              "src": "2879:0:20"
+            },
+            "scope": 2838,
+            "src": "2834:217:20",
+            "stateMutability": "nonpayable",
+            "virtual": false,
+            "visibility": "private"
+          }
+        ],
+        "scope": 2839,
+        "src": "592:2461:20",
+        "usedErrors": [
+          1836,
+          1841,
+          1849,
+          2270,
+          2563,
+          2720
+        ],
+        "usedEvents": [
+          1628,
+          1635
+        ]
+      }
+    ],
+    "src": "32:3022:20"
+  },
+  "compiler": {
+    "name": "solc",
+    "version": "0.8.22+commit.5ed3e10f.Emscripten.clang"
+  },
+  "networks": {},
+  "schemaVersion": "2.0.1",
+  "updatedAt": "2025-12-16T08:05:51.326Z"
+}
