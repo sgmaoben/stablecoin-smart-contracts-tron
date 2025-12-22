@@ -1,5 +1,5 @@
 {
-  "contractName": "IERC1155Errors",
+  "contractName": "IERC721Errors",
   "abi": [
     {
       "inputs": [
@@ -10,13 +10,24 @@
         },
         {
           "internalType": "uint256",
-          "name": "balance",
+          "name": "tokenId",
           "type": "uint256"
         },
         {
-          "internalType": "uint256",
-          "name": "needed",
-          "type": "uint256"
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "ERC721IncorrectOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "operator",
+          "type": "address"
         },
         {
           "internalType": "uint256",
@@ -24,7 +35,7 @@
           "type": "uint256"
         }
       ],
-      "name": "ERC1155InsufficientBalance",
+      "name": "ERC721InsufficientApproval",
       "type": "error"
     },
     {
@@ -35,23 +46,7 @@
           "type": "address"
         }
       ],
-      "name": "ERC1155InvalidApprover",
-      "type": "error"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "uint256",
-          "name": "idsLength",
-          "type": "uint256"
-        },
-        {
-          "internalType": "uint256",
-          "name": "valuesLength",
-          "type": "uint256"
-        }
-      ],
-      "name": "ERC1155InvalidArrayLength",
+      "name": "ERC721InvalidApprover",
       "type": "error"
     },
     {
@@ -62,7 +57,18 @@
           "type": "address"
         }
       ],
-      "name": "ERC1155InvalidOperator",
+      "name": "ERC721InvalidOperator",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "ERC721InvalidOwner",
       "type": "error"
     },
     {
@@ -73,7 +79,7 @@
           "type": "address"
         }
       ],
-      "name": "ERC1155InvalidReceiver",
+      "name": "ERC721InvalidReceiver",
       "type": "error"
     },
     {
@@ -84,23 +90,18 @@
           "type": "address"
         }
       ],
-      "name": "ERC1155InvalidSender",
+      "name": "ERC721InvalidSender",
       "type": "error"
     },
     {
       "inputs": [
         {
-          "internalType": "address",
-          "name": "operator",
-          "type": "address"
-        },
-        {
-          "internalType": "address",
-          "name": "owner",
-          "type": "address"
+          "internalType": "uint256",
+          "name": "tokenId",
+          "type": "uint256"
         }
       ],
-      "name": "ERC1155MissingApprovalForAll",
+      "name": "ERC721NonexistentToken",
       "type": "error"
     }
   ],
@@ -3094,5 +3095,5 @@
   },
   "networks": {},
   "schemaVersion": "2.0.1",
-  "updatedAt": "2025-12-16T08:05:51.323Z"
+  "updatedAt": "2025-12-22T11:32:55.429Z"
 }

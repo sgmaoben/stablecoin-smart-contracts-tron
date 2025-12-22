@@ -11,15 +11,15 @@
     "absolutePath": "@openzeppelin/contracts/utils/Context.sol",
     "exportedSymbols": {
       "Context": [
-        2550
+        1912
       ]
     },
-    "id": 2551,
+    "id": 1913,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 2522,
+        "id": 1884,
         "literals": [
           "solidity",
           "^",
@@ -27,7 +27,7 @@
           ".20"
         ],
         "nodeType": "PragmaDirective",
-        "src": "101:24:17"
+        "src": "101:24:12"
       },
       {
         "abstract": true,
@@ -36,87 +36,87 @@
         "contractDependencies": [],
         "contractKind": "contract",
         "documentation": {
-          "id": 2523,
+          "id": 1885,
           "nodeType": "StructuredDocumentation",
-          "src": "127:496:17",
+          "src": "127:496:12",
           "text": " @dev Provides information about the current execution context, including the\n sender of the transaction and its data. While these are generally available\n via msg.sender and msg.data, they should not be accessed in such a direct\n manner, since when dealing with meta-transactions the account sending and\n paying for execution may not be the actual sender (as far as an application\n is concerned).\n This contract is only required for intermediate, library-like contracts."
         },
         "fullyImplemented": true,
-        "id": 2550,
+        "id": 1912,
         "linearizedBaseContracts": [
-          2550
+          1912
         ],
         "name": "Context",
-        "nameLocation": "642:7:17",
+        "nameLocation": "642:7:12",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "body": {
-              "id": 2531,
+              "id": 1893,
               "nodeType": "Block",
-              "src": "718:34:17",
+              "src": "718:34:12",
               "statements": [
                 {
                   "expression": {
                     "expression": {
-                      "id": 2528,
+                      "id": 1890,
                       "name": "msg",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
                       "referencedDeclaration": 4294967281,
-                      "src": "735:3:17",
+                      "src": "735:3:12",
                       "typeDescriptions": {
                         "typeIdentifier": "t_magic_message",
                         "typeString": "msg"
                       }
                     },
-                    "id": 2529,
+                    "id": 1891,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
-                    "memberLocation": "739:6:17",
+                    "memberLocation": "739:6:12",
                     "memberName": "sender",
                     "nodeType": "MemberAccess",
-                    "src": "735:10:17",
+                    "src": "735:10:12",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
                       "typeString": "address"
                     }
                   },
-                  "functionReturnParameters": 2527,
-                  "id": 2530,
+                  "functionReturnParameters": 1889,
+                  "id": 1892,
                   "nodeType": "Return",
-                  "src": "728:17:17"
+                  "src": "728:17:12"
                 }
               ]
             },
-            "id": 2532,
+            "id": 1894,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "_msgSender",
-            "nameLocation": "665:10:17",
+            "nameLocation": "665:10:12",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 2524,
+              "id": 1886,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "675:2:17"
+              "src": "675:2:12"
             },
             "returnParameters": {
-              "id": 2527,
+              "id": 1889,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2526,
+                  "id": 1888,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2532,
-                  "src": "709:7:17",
+                  "scope": 1894,
+                  "src": "709:7:12",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -124,10 +124,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 2525,
+                    "id": 1887,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "709:7:17",
+                    "src": "709:7:12",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -137,81 +137,81 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "708:9:17"
+              "src": "708:9:12"
             },
-            "scope": 2550,
-            "src": "656:96:17",
+            "scope": 1912,
+            "src": "656:96:12",
             "stateMutability": "view",
             "virtual": true,
             "visibility": "internal"
           },
           {
             "body": {
-              "id": 2540,
+              "id": 1902,
               "nodeType": "Block",
-              "src": "825:32:17",
+              "src": "825:32:12",
               "statements": [
                 {
                   "expression": {
                     "expression": {
-                      "id": 2537,
+                      "id": 1899,
                       "name": "msg",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
                       "referencedDeclaration": 4294967281,
-                      "src": "842:3:17",
+                      "src": "842:3:12",
                       "typeDescriptions": {
                         "typeIdentifier": "t_magic_message",
                         "typeString": "msg"
                       }
                     },
-                    "id": 2538,
+                    "id": 1900,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
-                    "memberLocation": "846:4:17",
+                    "memberLocation": "846:4:12",
                     "memberName": "data",
                     "nodeType": "MemberAccess",
-                    "src": "842:8:17",
+                    "src": "842:8:12",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bytes_calldata_ptr",
                       "typeString": "bytes calldata"
                     }
                   },
-                  "functionReturnParameters": 2536,
-                  "id": 2539,
+                  "functionReturnParameters": 1898,
+                  "id": 1901,
                   "nodeType": "Return",
-                  "src": "835:15:17"
+                  "src": "835:15:12"
                 }
               ]
             },
-            "id": 2541,
+            "id": 1903,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "_msgData",
-            "nameLocation": "767:8:17",
+            "nameLocation": "767:8:12",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 2533,
+              "id": 1895,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "775:2:17"
+              "src": "775:2:12"
             },
             "returnParameters": {
-              "id": 2536,
+              "id": 1898,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2535,
+                  "id": 1897,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2541,
-                  "src": "809:14:17",
+                  "scope": 1903,
+                  "src": "809:14:12",
                   "stateVariable": false,
                   "storageLocation": "calldata",
                   "typeDescriptions": {
@@ -219,10 +219,10 @@
                     "typeString": "bytes"
                   },
                   "typeName": {
-                    "id": 2534,
+                    "id": 1896,
                     "name": "bytes",
                     "nodeType": "ElementaryTypeName",
-                    "src": "809:5:17",
+                    "src": "809:5:12",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bytes_storage_ptr",
                       "typeString": "bytes"
@@ -231,70 +231,70 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "808:16:17"
+              "src": "808:16:12"
             },
-            "scope": 2550,
-            "src": "758:99:17",
+            "scope": 1912,
+            "src": "758:99:12",
             "stateMutability": "view",
             "virtual": true,
             "visibility": "internal"
           },
           {
             "body": {
-              "id": 2548,
+              "id": 1910,
               "nodeType": "Block",
-              "src": "935:25:17",
+              "src": "935:25:12",
               "statements": [
                 {
                   "expression": {
                     "hexValue": "30",
-                    "id": 2546,
+                    "id": 1908,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": true,
                     "kind": "number",
                     "lValueRequested": false,
                     "nodeType": "Literal",
-                    "src": "952:1:17",
+                    "src": "952:1:12",
                     "typeDescriptions": {
                       "typeIdentifier": "t_rational_0_by_1",
                       "typeString": "int_const 0"
                     },
                     "value": "0"
                   },
-                  "functionReturnParameters": 2545,
-                  "id": 2547,
+                  "functionReturnParameters": 1907,
+                  "id": 1909,
                   "nodeType": "Return",
-                  "src": "945:8:17"
+                  "src": "945:8:12"
                 }
               ]
             },
-            "id": 2549,
+            "id": 1911,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "_contextSuffixLength",
-            "nameLocation": "872:20:17",
+            "nameLocation": "872:20:12",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 2542,
+              "id": 1904,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "892:2:17"
+              "src": "892:2:12"
             },
             "returnParameters": {
-              "id": 2545,
+              "id": 1907,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2544,
+                  "id": 1906,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2549,
-                  "src": "926:7:17",
+                  "scope": 1911,
+                  "src": "926:7:12",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -302,10 +302,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 2543,
+                    "id": 1905,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "926:7:17",
+                    "src": "926:7:12",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -314,36 +314,36 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "925:9:17"
+              "src": "925:9:12"
             },
-            "scope": 2550,
-            "src": "863:97:17",
+            "scope": 1912,
+            "src": "863:97:12",
             "stateMutability": "view",
             "virtual": true,
             "visibility": "internal"
           }
         ],
-        "scope": 2551,
-        "src": "624:338:17",
+        "scope": 1913,
+        "src": "624:338:12",
         "usedErrors": [],
         "usedEvents": []
       }
     ],
-    "src": "101:862:17"
+    "src": "101:862:12"
   },
   "legacyAST": {
     "absolutePath": "@openzeppelin/contracts/utils/Context.sol",
     "exportedSymbols": {
       "Context": [
-        2550
+        1912
       ]
     },
-    "id": 2551,
+    "id": 1913,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 2522,
+        "id": 1884,
         "literals": [
           "solidity",
           "^",
@@ -351,7 +351,7 @@
           ".20"
         ],
         "nodeType": "PragmaDirective",
-        "src": "101:24:17"
+        "src": "101:24:12"
       },
       {
         "abstract": true,
@@ -360,87 +360,87 @@
         "contractDependencies": [],
         "contractKind": "contract",
         "documentation": {
-          "id": 2523,
+          "id": 1885,
           "nodeType": "StructuredDocumentation",
-          "src": "127:496:17",
+          "src": "127:496:12",
           "text": " @dev Provides information about the current execution context, including the\n sender of the transaction and its data. While these are generally available\n via msg.sender and msg.data, they should not be accessed in such a direct\n manner, since when dealing with meta-transactions the account sending and\n paying for execution may not be the actual sender (as far as an application\n is concerned).\n This contract is only required for intermediate, library-like contracts."
         },
         "fullyImplemented": true,
-        "id": 2550,
+        "id": 1912,
         "linearizedBaseContracts": [
-          2550
+          1912
         ],
         "name": "Context",
-        "nameLocation": "642:7:17",
+        "nameLocation": "642:7:12",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "body": {
-              "id": 2531,
+              "id": 1893,
               "nodeType": "Block",
-              "src": "718:34:17",
+              "src": "718:34:12",
               "statements": [
                 {
                   "expression": {
                     "expression": {
-                      "id": 2528,
+                      "id": 1890,
                       "name": "msg",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
                       "referencedDeclaration": 4294967281,
-                      "src": "735:3:17",
+                      "src": "735:3:12",
                       "typeDescriptions": {
                         "typeIdentifier": "t_magic_message",
                         "typeString": "msg"
                       }
                     },
-                    "id": 2529,
+                    "id": 1891,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
-                    "memberLocation": "739:6:17",
+                    "memberLocation": "739:6:12",
                     "memberName": "sender",
                     "nodeType": "MemberAccess",
-                    "src": "735:10:17",
+                    "src": "735:10:12",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
                       "typeString": "address"
                     }
                   },
-                  "functionReturnParameters": 2527,
-                  "id": 2530,
+                  "functionReturnParameters": 1889,
+                  "id": 1892,
                   "nodeType": "Return",
-                  "src": "728:17:17"
+                  "src": "728:17:12"
                 }
               ]
             },
-            "id": 2532,
+            "id": 1894,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "_msgSender",
-            "nameLocation": "665:10:17",
+            "nameLocation": "665:10:12",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 2524,
+              "id": 1886,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "675:2:17"
+              "src": "675:2:12"
             },
             "returnParameters": {
-              "id": 2527,
+              "id": 1889,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2526,
+                  "id": 1888,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2532,
-                  "src": "709:7:17",
+                  "scope": 1894,
+                  "src": "709:7:12",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -448,10 +448,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 2525,
+                    "id": 1887,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "709:7:17",
+                    "src": "709:7:12",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -461,81 +461,81 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "708:9:17"
+              "src": "708:9:12"
             },
-            "scope": 2550,
-            "src": "656:96:17",
+            "scope": 1912,
+            "src": "656:96:12",
             "stateMutability": "view",
             "virtual": true,
             "visibility": "internal"
           },
           {
             "body": {
-              "id": 2540,
+              "id": 1902,
               "nodeType": "Block",
-              "src": "825:32:17",
+              "src": "825:32:12",
               "statements": [
                 {
                   "expression": {
                     "expression": {
-                      "id": 2537,
+                      "id": 1899,
                       "name": "msg",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
                       "referencedDeclaration": 4294967281,
-                      "src": "842:3:17",
+                      "src": "842:3:12",
                       "typeDescriptions": {
                         "typeIdentifier": "t_magic_message",
                         "typeString": "msg"
                       }
                     },
-                    "id": 2538,
+                    "id": 1900,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
-                    "memberLocation": "846:4:17",
+                    "memberLocation": "846:4:12",
                     "memberName": "data",
                     "nodeType": "MemberAccess",
-                    "src": "842:8:17",
+                    "src": "842:8:12",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bytes_calldata_ptr",
                       "typeString": "bytes calldata"
                     }
                   },
-                  "functionReturnParameters": 2536,
-                  "id": 2539,
+                  "functionReturnParameters": 1898,
+                  "id": 1901,
                   "nodeType": "Return",
-                  "src": "835:15:17"
+                  "src": "835:15:12"
                 }
               ]
             },
-            "id": 2541,
+            "id": 1903,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "_msgData",
-            "nameLocation": "767:8:17",
+            "nameLocation": "767:8:12",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 2533,
+              "id": 1895,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "775:2:17"
+              "src": "775:2:12"
             },
             "returnParameters": {
-              "id": 2536,
+              "id": 1898,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2535,
+                  "id": 1897,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2541,
-                  "src": "809:14:17",
+                  "scope": 1903,
+                  "src": "809:14:12",
                   "stateVariable": false,
                   "storageLocation": "calldata",
                   "typeDescriptions": {
@@ -543,10 +543,10 @@
                     "typeString": "bytes"
                   },
                   "typeName": {
-                    "id": 2534,
+                    "id": 1896,
                     "name": "bytes",
                     "nodeType": "ElementaryTypeName",
-                    "src": "809:5:17",
+                    "src": "809:5:12",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bytes_storage_ptr",
                       "typeString": "bytes"
@@ -555,70 +555,70 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "808:16:17"
+              "src": "808:16:12"
             },
-            "scope": 2550,
-            "src": "758:99:17",
+            "scope": 1912,
+            "src": "758:99:12",
             "stateMutability": "view",
             "virtual": true,
             "visibility": "internal"
           },
           {
             "body": {
-              "id": 2548,
+              "id": 1910,
               "nodeType": "Block",
-              "src": "935:25:17",
+              "src": "935:25:12",
               "statements": [
                 {
                   "expression": {
                     "hexValue": "30",
-                    "id": 2546,
+                    "id": 1908,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": true,
                     "kind": "number",
                     "lValueRequested": false,
                     "nodeType": "Literal",
-                    "src": "952:1:17",
+                    "src": "952:1:12",
                     "typeDescriptions": {
                       "typeIdentifier": "t_rational_0_by_1",
                       "typeString": "int_const 0"
                     },
                     "value": "0"
                   },
-                  "functionReturnParameters": 2545,
-                  "id": 2547,
+                  "functionReturnParameters": 1907,
+                  "id": 1909,
                   "nodeType": "Return",
-                  "src": "945:8:17"
+                  "src": "945:8:12"
                 }
               ]
             },
-            "id": 2549,
+            "id": 1911,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "_contextSuffixLength",
-            "nameLocation": "872:20:17",
+            "nameLocation": "872:20:12",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 2542,
+              "id": 1904,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "892:2:17"
+              "src": "892:2:12"
             },
             "returnParameters": {
-              "id": 2545,
+              "id": 1907,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2544,
+                  "id": 1906,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2549,
-                  "src": "926:7:17",
+                  "scope": 1911,
+                  "src": "926:7:12",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -626,10 +626,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 2543,
+                    "id": 1905,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "926:7:17",
+                    "src": "926:7:12",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -638,22 +638,22 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "925:9:17"
+              "src": "925:9:12"
             },
-            "scope": 2550,
-            "src": "863:97:17",
+            "scope": 1912,
+            "src": "863:97:12",
             "stateMutability": "view",
             "virtual": true,
             "visibility": "internal"
           }
         ],
-        "scope": 2551,
-        "src": "624:338:17",
+        "scope": 1913,
+        "src": "624:338:12",
         "usedErrors": [],
         "usedEvents": []
       }
     ],
-    "src": "101:862:17"
+    "src": "101:862:12"
   },
   "compiler": {
     "name": "solc",
@@ -661,5 +661,5 @@
   },
   "networks": {},
   "schemaVersion": "2.0.1",
-  "updatedAt": "2025-12-16T08:05:51.325Z"
+  "updatedAt": "2025-12-22T11:32:55.430Z"
 }

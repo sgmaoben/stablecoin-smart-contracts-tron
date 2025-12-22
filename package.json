@@ -23,7 +23,7 @@
     "verify:prod": "node scripts/verify.js mainnet",
     "flatten": "node scripts/flatten.js",
     "flatten:custom": "node scripts/flatten-custom-proxy.js",
-    "flatten:all": "node scripts/flatten.js Stablecoin && node scripts/flatten.js SafeProxyAdmin && node scripts/flatten-custom-proxy.js"
+    "flatten:all": "node scripts/flatten.js Stablecoin && node scripts/flatten.js ProxyAdmin && node scripts/flatten.js TRC20TransparentProxy"
   },
   "keywords": [
     "tron",

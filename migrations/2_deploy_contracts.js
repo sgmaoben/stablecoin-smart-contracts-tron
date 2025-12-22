@@ -1,6 +1,6 @@
 const Stablecoin = artifacts.require("Stablecoin");
 const ProxyAdmin = artifacts.require("ProxyAdmin");
-const CustomTransparentProxy = artifacts.require("CustomTransparentProxy");
+const TRC20TransparentProxy = artifacts.require("TRC20TransparentProxy");
 
 const fs = require('fs');
 const path = require('path');
@@ -124,18 +124,18 @@ module.exports = async function (deployer, network, accounts) {
     console.log('');
 
     // ========================================
-    // 步骤 4: 部署 CustomTransparentProxy
+    // 步骤 4: 部署 TRC20TransparentProxy
     // ========================================
-    console.log('4️⃣  部署 CustomTransparentProxy...');
+    console.log('4️⃣  部署 TRC20TransparentProxy...');
 
     await deployer.deploy(
-      CustomTransparentProxy,
+      TRC20TransparentProxy,
       implementation.address,    // _logic
       proxyAdmin.address,        // admin (预部署的 ProxyAdmin)
       initData                   // _data (初始化调用)
     );
 
-    const proxy = await CustomTransparentProxy.deployed();
+    const proxy = await TRC20TransparentProxy.deployed();
     const proxyBase58 = localTronWeb.address.fromHex(proxy.address);
 
     console.log(`   ✅ Proxy (Stablecoin): ${proxyBase58}`);
@@ -183,7 +183,7 @@ module.exports = async function (deployer, network, accounts) {
       deployer: deployerBase58,
       tokenName: tokenName,
       tokenSymbol: tokenSymbol,
-      proxyType: 'CustomTransparentProxy + SafeProxyAdmin (OpenZeppelin)',
+      proxyType: 'TRC20TransparentProxy + SafeProxyAdmin (OpenZeppelin)',
       version: 'v3.0.0',
       security: 'Based on OpenZeppelin v5.4.0',
       note: '使用安全的 OpenZeppelin ProxyAdmin + 自定义 TransparentProxy（Tron 兼容）'
@@ -205,7 +205,7 @@ module.exports = async function (deployer, network, accounts) {
     console.log('');
     console.log('📝 重要信息:');
     console.log('   ✅ 使用 OpenZeppelin ProxyAdmin（经过安全审计）');
-    console.log('   ✅ 使用 CustomTransparentProxy（Tron 兼容）');
+    console.log('   ✅ 使用 TRC20TransparentProxy(Tron 兼容）');
     console.log('   ✅ 完全实现透明代理模式');
     console.log('   ✅ 只有 ProxyAdmin owner 可以升级');
     console.log('');

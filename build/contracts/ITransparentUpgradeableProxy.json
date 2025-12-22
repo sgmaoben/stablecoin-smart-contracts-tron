@@ -1,38 +1,24 @@
 {
-  "contractName": "ProxyAdmin",
+  "contractName": "ITransparentUpgradeableProxy",
   "abi": [
     {
+      "anonymous": false,
       "inputs": [
         {
+          "indexed": false,
           "internalType": "address",
-          "name": "initialOwner",
+          "name": "previousAdmin",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "newAdmin",
           "type": "address"
         }
       ],
-      "stateMutability": "nonpayable",
-      "type": "constructor"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "owner",
-          "type": "address"
-        }
-      ],
-      "name": "OwnableInvalidOwner",
-      "type": "error"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "account",
-          "type": "address"
-        }
-      ],
-      "name": "OwnableUnauthorizedAccount",
-      "type": "error"
+      "name": "AdminChanged",
+      "type": "event"
     },
     {
       "anonymous": false,
@@ -40,120 +26,76 @@
         {
           "indexed": true,
           "internalType": "address",
-          "name": "previousOwner",
-          "type": "address"
-        },
-        {
-          "indexed": true,
-          "internalType": "address",
-          "name": "newOwner",
+          "name": "beacon",
           "type": "address"
         }
       ],
-      "name": "OwnershipTransferred",
+      "name": "BeaconUpgraded",
       "type": "event"
     },
     {
-      "inputs": [],
-      "name": "owner",
-      "outputs": [
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "implementation",
+          "type": "address"
+        }
+      ],
+      "name": "Upgraded",
+      "type": "event"
+    },
+    {
+      "inputs": [
         {
           "internalType": "address",
           "name": "",
-          "type": "address"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "renounceOwnership",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "newOwner",
-          "type": "address"
-        }
-      ],
-      "name": "transferOwnership",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "contract ITransparentUpgradeableProxy",
-          "name": "proxy",
-          "type": "address"
-        },
-        {
-          "internalType": "address",
-          "name": "implementation",
           "type": "address"
         },
         {
           "internalType": "bytes",
-          "name": "data",
+          "name": "",
           "type": "bytes"
         }
       ],
-      "name": "upgradeAndCall",
+      "name": "upgradeToAndCall",
       "outputs": [],
       "stateMutability": "payable",
       "type": "function"
-    },
-    {
-      "inputs": [],
-      "name": "version",
-      "outputs": [
-        {
-          "internalType": "string",
-          "name": "",
-          "type": "string"
-        }
-      ],
-      "stateMutability": "pure",
-      "type": "function"
     }
   ],
-  "bytecode": "0x608060405234801561000f575f80fd5b50d3801561001b575f80fd5b50d28015610027575f80fd5b506040516105cd3803806105cd833981016040819052610046916100d3565b806001600160a01b03811661007457604051631e4fbdf760e01b81525f600482015260240160405180910390fd5b61007d81610084565b5050610109565b5f80546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b5f602082840312156100e3575f80fd5b81516001600160a81b03811681146100f9575f80fd5b6001600160a01b03169392505050565b6104b7806101165f395ff3fe608060405260043610610049575f3560e01c806354fd4d501461004d578063715018a61461008f5780638da5cb5b146100bd5780639623609d146100fb578063f2fde38b1461010e575b5f80fd5b348015610058575f80fd5b50d38015610064575f80fd5b50d28015610070575f80fd5b50610079610145565b60405161008691906102e3565b60405180910390f35b34801561009a575f80fd5b50d380156100a6575f80fd5b50d280156100b2575f80fd5b506100bb610165565b005b3480156100c8575f80fd5b50d380156100d4575f80fd5b50d280156100e0575f80fd5b505f546040516001600160a01b039091168152602001610086565b6100bb610109366004610324565b610178565b348015610119575f80fd5b50d38015610125575f80fd5b50d28015610131575f80fd5b506100bb610140366004610400565b6101e3565b60606040518060600160405280602b8152602001610457602b9139905090565b61016d610225565b6101765f610251565b565b610180610225565b60405163278f794360e11b81526001600160a01b03841690634f1ef2869034906101b0908690869060040161042b565b5f604051808303818588803b1580156101c7575f80fd5b505af11580156101d9573d5f803e3d5ffd5b5050505050505050565b6101eb610225565b6001600160a01b03811661021957604051631e4fbdf760e01b81525f60048201526024015b60405180910390fd5b61022281610251565b50565b5f546001600160a01b031633146101765760405163118cdaa760e01b8152336004820152602401610210565b5f80546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b5f81518084525f5b818110156102c4576020818501810151868301820152016102a8565b505f602082860101526020601f19601f83011685010191505092915050565b602081525f6102f560208301846102a0565b9392505050565b6001600160a81b0381168114610222575f80fd5b634e487b7160e01b5f52604160045260245ffd5b5f805f60608486031215610336575f80fd5b8335610341816102fc565b6001600160a01b03908116935060208501359061035d826102fc565b169150604084013567ffffffffffffffff8082111561037a575f80fd5b818601915086601f83011261038d575f80fd5b81358181111561039f5761039f610310565b604051601f8201601f19908116603f011681019083821181831017156103c7576103c7610310565b816040528281528960208487010111156103df575f80fd5b826020860160208301375f6020848301015280955050505050509250925092565b5f60208284031215610410575f80fd5b813561041b816102fc565b6001600160a01b03169392505050565b6001600160a01b03831681526040602082018190525f9061044e908301846102a0565b94935050505056fe5361666550726f787941646d696e2076312e302e3020284f70656e5a657070656c696e2076352e342e3029a26474726f6e582212203e833d405c4c56b9967fe41778577dbdc1e27747d0716ffb7b30e257b2928ce764736f6c63430008160033",
-  "deployedBytecode": "0x608060405260043610610049575f3560e01c806354fd4d501461004d578063715018a61461008f5780638da5cb5b146100bd5780639623609d146100fb578063f2fde38b1461010e575b5f80fd5b348015610058575f80fd5b50d38015610064575f80fd5b50d28015610070575f80fd5b50610079610145565b60405161008691906102e3565b60405180910390f35b34801561009a575f80fd5b50d380156100a6575f80fd5b50d280156100b2575f80fd5b506100bb610165565b005b3480156100c8575f80fd5b50d380156100d4575f80fd5b50d280156100e0575f80fd5b505f546040516001600160a01b039091168152602001610086565b6100bb610109366004610324565b610178565b348015610119575f80fd5b50d38015610125575f80fd5b50d28015610131575f80fd5b506100bb610140366004610400565b6101e3565b60606040518060600160405280602b8152602001610457602b9139905090565b61016d610225565b6101765f610251565b565b610180610225565b60405163278f794360e11b81526001600160a01b03841690634f1ef2869034906101b0908690869060040161042b565b5f604051808303818588803b1580156101c7575f80fd5b505af11580156101d9573d5f803e3d5ffd5b5050505050505050565b6101eb610225565b6001600160a01b03811661021957604051631e4fbdf760e01b81525f60048201526024015b60405180910390fd5b61022281610251565b50565b5f546001600160a01b031633146101765760405163118cdaa760e01b8152336004820152602401610210565b5f80546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b5f81518084525f5b818110156102c4576020818501810151868301820152016102a8565b505f602082860101526020601f19601f83011685010191505092915050565b602081525f6102f560208301846102a0565b9392505050565b6001600160a81b0381168114610222575f80fd5b634e487b7160e01b5f52604160045260245ffd5b5f805f60608486031215610336575f80fd5b8335610341816102fc565b6001600160a01b03908116935060208501359061035d826102fc565b169150604084013567ffffffffffffffff8082111561037a575f80fd5b818601915086601f83011261038d575f80fd5b81358181111561039f5761039f610310565b604051601f8201601f19908116603f011681019083821181831017156103c7576103c7610310565b816040528281528960208487010111156103df575f80fd5b826020860160208301375f6020848301015280955050505050509250925092565b5f60208284031215610410575f80fd5b813561041b816102fc565b6001600160a01b03169392505050565b6001600160a01b03831681526040602082018190525f9061044e908301846102a0565b94935050505056fe5361666550726f787941646d696e2076312e302e3020284f70656e5a657070656c696e2076352e342e3029a26474726f6e582212203e833d405c4c56b9967fe41778577dbdc1e27747d0716ffb7b30e257b2928ce764736f6c63430008160033",
-  "sourceMap": "425:695:23:-:0;;;518:58;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::i;:::-;560:12;-1:-1:-1;;;;;1273:26:7;;1269:95;;1322:31;;-1:-1:-1;;;1322:31:7;;1350:1;1322:31;;;481:51:26;454:18;;1322:31:7;;;;;;;1269:95;1373:32;1392:12;1373:18;:32::i;:::-;1225:187;518:58:23;425:695;;2912:187:7;2985:16;3004:6;;-1:-1:-1;;;;;3020:17:7;;;-1:-1:-1;;;;;;3020:17:7;;;;;;3052:40;;3004:6;;;;;;;3052:40;;2985:16;3052:40;2975:124;2912:187;:::o;14:316:26:-;84:6;137:2;125:9;116:7;112:23;108:32;105:52;;;153:1;150;143:12;105:52;179:16;;-1:-1:-1;;;;;224:31:26;;214:42;;204:70;;270:1;267;260:12;204:70;-1:-1:-1;;;;;293:31:26;;14:316;-1:-1:-1;;;14:316:26:o;335:203::-;425:695:23;;;;;;",
-  "deployedSourceMap": "425:695:23:-:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;992:126;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::i;:::-;;;;;;;:::i;:::-;;;;;;;;2293:101:7;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;:::i;:::-;;1638:85;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;1684:7:7;1710:6;1638:85;;-1:-1:-1;;;;;1710:6:7;;;813:51:26;;801:2;786:18;1638:85:7;667:203:26;688:245:23;;;;;;:::i;:::-;;:::i;2543:215:7:-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;2543:215:7;;;;;:::i;:::-;;:::i;992:126:23:-;1034:13;1059:52;;;;;;;;;;;;;;;;;;;992:126;:::o;2293:101:7:-;1531:13;:11;:13::i;:::-;2357:30:::1;2384:1;2357:18;:30::i;:::-;2293:101::o:0;688:245:23:-;1531:13:7;:11;:13::i;:::-;864:62:23::1;::::0;-1:-1:-1;;;864:62:23;;-1:-1:-1;;;;;864:22:23;::::1;::::0;::::1;::::0;894:9:::1;::::0;864:62:::1;::::0;905:14;;921:4;;864:62:::1;;;:::i;:::-;;;;;;;;;;;;;;;;;;::::0;::::1;;;;;;;;;;;;::::0;::::1;;;;;;;;;;688:245:::0;;;:::o;2543:215:7:-;1531:13;:11;:13::i;:::-;-1:-1:-1;;;;;2627:22:7;::::1;2623:91;;2672:31;::::0;-1:-1:-1;;;2672:31:7;;2700:1:::1;2672:31;::::0;::::1;813:51:26::0;786:18;;2672:31:7::1;;;;;;;;2623:91;2723:28;2742:8;2723:18;:28::i;:::-;2543:215:::0;:::o;1796:162::-;1684:7;1710:6;-1:-1:-1;;;;;1710:6:7;735:10:17;1855:23:7;1851:101;;1901:40;;-1:-1:-1;;;1901:40:7;;735:10:17;1901:40:7;;;813:51:26;786:18;;1901:40:7;667:203:26;2912:187:7;2985:16;3004:6;;-1:-1:-1;;;;;3020:17:7;;;-1:-1:-1;;;;;;3020:17:7;;;;;;3052:40;;3004:6;;;;;;;3052:40;;2985:16;3052:40;2975:124;2912:187;:::o;14:423:26:-;56:3;94:5;88:12;121:6;116:3;109:19;146:1;156:162;170:6;167:1;164:13;156:162;;;232:4;288:13;;;284:22;;278:29;260:11;;;256:20;;249:59;185:12;156:162;;;160:3;363:1;356:4;347:6;342:3;338:16;334:27;327:38;426:4;419:2;415:7;410:2;402:6;398:15;394:29;389:3;385:39;381:50;374:57;;;14:423;;;;:::o;442:220::-;591:2;580:9;573:21;554:4;611:45;652:2;641:9;637:18;629:6;611:45;:::i;:::-;603:53;442:220;-1:-1:-1;;;442:220:26:o;875:161::-;-1:-1:-1;;;;;980:31:26;;970:42;;960:70;;1026:1;1023;1016:12;1041:127;1102:10;1097:3;1093:20;1090:1;1083:31;1133:4;1130:1;1123:15;1157:4;1154:1;1147:15;1173:1350;1296:6;1304;1312;1365:2;1353:9;1344:7;1340:23;1336:32;1333:52;;;1381:1;1378;1371:12;1333:52;1420:9;1407:23;1439:61;1494:5;1439:61;:::i;:::-;-1:-1:-1;;;;;1557:14:26;;;;-1:-1:-1;1623:2:26;1608:18;;1595:32;;1636:63;1595:32;1636:63;:::i;:::-;1718:16;;-1:-1:-1;1785:2:26;1770:18;;1757:32;1808:18;1838:14;;;1835:34;;;1865:1;1862;1855:12;1835:34;1903:6;1892:9;1888:22;1878:32;;1948:7;1941:4;1937:2;1933:13;1929:27;1919:55;;1970:1;1967;1960:12;1919:55;2006:2;1993:16;2028:2;2024;2021:10;2018:36;;;2034:18;;:::i;:::-;2109:2;2103:9;2077:2;2163:13;;-1:-1:-1;;2159:22:26;;;2183:2;2155:31;2151:40;2139:53;;;2207:18;;;2227:22;;;2204:46;2201:72;;;2253:18;;:::i;:::-;2293:10;2289:2;2282:22;2328:2;2320:6;2313:18;2368:7;2363:2;2358;2354;2350:11;2346:20;2343:33;2340:53;;;2389:1;2386;2379:12;2340:53;2445:2;2440;2436;2432:11;2427:2;2419:6;2415:15;2402:46;2490:1;2485:2;2480;2472:6;2468:15;2464:24;2457:35;2511:6;2501:16;;;;;;;1173:1350;;;;;:::o;2528:303::-;2587:6;2640:2;2628:9;2619:7;2615:23;2611:32;2608:52;;;2656:1;2653;2646:12;2608:52;2695:9;2682:23;2714:61;2769:5;2714:61;:::i;:::-;-1:-1:-1;;;;;2794:31:26;;2528:303;-1:-1:-1;;;2528:303:26:o;2836:315::-;-1:-1:-1;;;;;3011:32:26;;2993:51;;3080:2;3075;3060:18;;3053:30;;;-1:-1:-1;;3100:45:26;;3126:18;;3118:6;3100:45;:::i;:::-;3092:53;2836:315;-1:-1:-1;;;;2836:315:26:o",
+  "bytecode": "0x",
+  "deployedBytecode": "0x",
+  "sourceMap": "",
+  "deployedSourceMap": "",
   "source": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.22;\n\nimport \"@openzeppelin/contracts/access/Ownable.sol\";\nimport \"@openzeppelin/contracts/interfaces/IERC1967.sol\";\n\n/**\n * @title ProxyAdmin\n * @dev based on OpenZeppelin ProxyAdmin v5.4.0\n\n/**\n * @dev ITransparentUpgradeableProxy 接口\n */\ninterface ITransparentUpgradeableProxy is IERC1967 {\n    function upgradeToAndCall(address, bytes calldata) external payable;\n}\n\ncontract ProxyAdmin is Ownable {\n    /*\n     * @dev \n     * @param initialOwner \n     */\n    constructor(address initialOwner) Ownable(initialOwner) {}\n\n    /*\n     * @dev upgrade\n     * @param proxy \n     * @param implementation \n     * @param data \n     */\n    function upgradeAndCall(\n        ITransparentUpgradeableProxy proxy,\n        address implementation,\n        bytes memory data\n    ) public payable virtual onlyOwner {\n        proxy.upgradeToAndCall{value: msg.value}(implementation, data);\n    }\n\n    /*\n     * @dev return ProxyAdmin version\n     */\n    function version() external pure returns (string memory) {\n        return \"SafeProxyAdmin v1.0.0 (OpenZeppelin v5.4.0)\";\n    }\n}\n",
   "sourcePath": "contracts/ProxyAdmin.sol",
   "ast": {
     "absolutePath": "contracts/ProxyAdmin.sol",
     "exportedSymbols": {
       "Context": [
-        2550
+        1912
       ],
       "IERC1967": [
         1641
       ],
       "ITransparentUpgradeableProxy": [
-        3368
+        2442
       ],
       "Ownable": [
         1620
       ],
       "ProxyAdmin": [
-        3411
+        2485
       ]
     },
-    "id": 3412,
+    "id": 2486,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 3355,
+        "id": 2429,
         "literals": [
           "solidity",
           "^",
@@ -161,29 +103,29 @@
           ".22"
         ],
         "nodeType": "PragmaDirective",
-        "src": "32:24:23"
+        "src": "32:24:15"
       },
       {
         "absolutePath": "@openzeppelin/contracts/access/Ownable.sol",
         "file": "@openzeppelin/contracts/access/Ownable.sol",
-        "id": 3356,
+        "id": 2430,
         "nameLocation": "-1:-1:-1",
         "nodeType": "ImportDirective",
-        "scope": 3412,
+        "scope": 2486,
         "sourceUnit": 1621,
-        "src": "58:52:23",
+        "src": "58:52:15",
         "symbolAliases": [],
         "unitAlias": ""
       },
       {
         "absolutePath": "@openzeppelin/contracts/interfaces/IERC1967.sol",
         "file": "@openzeppelin/contracts/interfaces/IERC1967.sol",
-        "id": 3357,
+        "id": 2431,
         "nameLocation": "-1:-1:-1",
         "nodeType": "ImportDirective",
-        "scope": 3412,
+        "scope": 2486,
         "sourceUnit": 1642,
-        "src": "111:57:23",
+        "src": "111:57:15",
         "symbolAliases": [],
         "unitAlias": ""
       },
@@ -192,61 +134,61 @@
         "baseContracts": [
           {
             "baseName": {
-              "id": 3359,
+              "id": 2433,
               "name": "IERC1967",
               "nameLocations": [
-                "338:8:23"
+                "338:8:15"
               ],
               "nodeType": "IdentifierPath",
               "referencedDeclaration": 1641,
-              "src": "338:8:23"
+              "src": "338:8:15"
             },
-            "id": 3360,
+            "id": 2434,
             "nodeType": "InheritanceSpecifier",
-            "src": "338:8:23"
+            "src": "338:8:15"
           }
         ],
         "canonicalName": "ITransparentUpgradeableProxy",
         "contractDependencies": [],
         "contractKind": "interface",
         "documentation": {
-          "id": 3358,
+          "id": 2432,
           "nodeType": "StructuredDocumentation",
-          "src": "170:125:23",
+          "src": "170:125:15",
           "text": " @title ProxyAdmin\n @dev based on OpenZeppelin ProxyAdmin v5.4.0\n/**\n @dev ITransparentUpgradeableProxy 接口"
         },
         "fullyImplemented": false,
-        "id": 3368,
+        "id": 2442,
         "linearizedBaseContracts": [
-          3368,
+          2442,
           1641
         ],
         "name": "ITransparentUpgradeableProxy",
-        "nameLocation": "306:28:23",
+        "nameLocation": "306:28:15",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "functionSelector": "4f1ef286",
-            "id": 3367,
+            "id": 2441,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "upgradeToAndCall",
-            "nameLocation": "362:16:23",
+            "nameLocation": "362:16:15",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 3365,
+              "id": 2439,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 3362,
+                  "id": 2436,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3367,
-                  "src": "379:7:23",
+                  "scope": 2441,
+                  "src": "379:7:15",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -254,10 +196,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 3361,
+                    "id": 2435,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "379:7:23",
+                    "src": "379:7:15",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -268,13 +210,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 3364,
+                  "id": 2438,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3367,
-                  "src": "388:14:23",
+                  "scope": 2441,
+                  "src": "388:14:15",
                   "stateVariable": false,
                   "storageLocation": "calldata",
                   "typeDescriptions": {
@@ -282,10 +224,10 @@
                     "typeString": "bytes"
                   },
                   "typeName": {
-                    "id": 3363,
+                    "id": 2437,
                     "name": "bytes",
                     "nodeType": "ElementaryTypeName",
-                    "src": "388:5:23",
+                    "src": "388:5:15",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bytes_storage_ptr",
                       "typeString": "bytes"
@@ -294,23 +236,23 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "378:25:23"
+              "src": "378:25:15"
             },
             "returnParameters": {
-              "id": 3366,
+              "id": 2440,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "420:0:23"
+              "src": "420:0:15"
             },
-            "scope": 3368,
-            "src": "353:68:23",
+            "scope": 2442,
+            "src": "353:68:15",
             "stateMutability": "payable",
             "virtual": false,
             "visibility": "external"
           }
         ],
-        "scope": 3412,
-        "src": "296:127:23",
+        "scope": 2486,
+        "src": "296:127:15",
         "usedErrors": [],
         "usedEvents": [
           1628,
@@ -323,92 +265,92 @@
         "baseContracts": [
           {
             "baseName": {
-              "id": 3369,
+              "id": 2443,
               "name": "Ownable",
               "nameLocations": [
-                "448:7:23"
+                "448:7:15"
               ],
               "nodeType": "IdentifierPath",
               "referencedDeclaration": 1620,
-              "src": "448:7:23"
+              "src": "448:7:15"
             },
-            "id": 3370,
+            "id": 2444,
             "nodeType": "InheritanceSpecifier",
-            "src": "448:7:23"
+            "src": "448:7:15"
           }
         ],
         "canonicalName": "ProxyAdmin",
         "contractDependencies": [],
         "contractKind": "contract",
         "fullyImplemented": true,
-        "id": 3411,
+        "id": 2485,
         "linearizedBaseContracts": [
-          3411,
+          2485,
           1620,
-          2550
+          1912
         ],
         "name": "ProxyAdmin",
-        "nameLocation": "434:10:23",
+        "nameLocation": "434:10:15",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "body": {
-              "id": 3378,
+              "id": 2452,
               "nodeType": "Block",
-              "src": "574:2:23",
+              "src": "574:2:15",
               "statements": []
             },
-            "id": 3379,
+            "id": 2453,
             "implemented": true,
             "kind": "constructor",
             "modifiers": [
               {
                 "arguments": [
                   {
-                    "id": 3375,
+                    "id": 2449,
                     "name": "initialOwner",
                     "nodeType": "Identifier",
                     "overloadedDeclarations": [],
-                    "referencedDeclaration": 3372,
-                    "src": "560:12:23",
+                    "referencedDeclaration": 2446,
+                    "src": "560:12:15",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
                       "typeString": "address"
                     }
                   }
                 ],
-                "id": 3376,
+                "id": 2450,
                 "kind": "baseConstructorSpecifier",
                 "modifierName": {
-                  "id": 3374,
+                  "id": 2448,
                   "name": "Ownable",
                   "nameLocations": [
-                    "552:7:23"
+                    "552:7:15"
                   ],
                   "nodeType": "IdentifierPath",
                   "referencedDeclaration": 1620,
-                  "src": "552:7:23"
+                  "src": "552:7:15"
                 },
                 "nodeType": "ModifierInvocation",
-                "src": "552:21:23"
+                "src": "552:21:15"
               }
             ],
             "name": "",
             "nameLocation": "-1:-1:-1",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 3373,
+              "id": 2447,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 3372,
+                  "id": 2446,
                   "mutability": "mutable",
                   "name": "initialOwner",
-                  "nameLocation": "538:12:23",
+                  "nameLocation": "538:12:15",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3379,
-                  "src": "530:20:23",
+                  "scope": 2453,
+                  "src": "530:20:15",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -416,10 +358,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 3371,
+                    "id": 2445,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "530:7:23",
+                    "src": "530:7:15",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -429,48 +371,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "529:22:23"
+              "src": "529:22:15"
             },
             "returnParameters": {
-              "id": 3377,
+              "id": 2451,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "574:0:23"
+              "src": "574:0:15"
             },
-            "scope": 3411,
-            "src": "518:58:23",
+            "scope": 2485,
+            "src": "518:58:15",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "public"
           },
           {
             "body": {
-              "id": 3401,
+              "id": 2475,
               "nodeType": "Block",
-              "src": "854:79:23",
+              "src": "854:79:15",
               "statements": [
                 {
                   "expression": {
                     "arguments": [
                       {
-                        "id": 3397,
+                        "id": 2471,
                         "name": "implementation",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 3384,
-                        "src": "905:14:23",
+                        "referencedDeclaration": 2458,
+                        "src": "905:14:15",
                         "typeDescriptions": {
                           "typeIdentifier": "t_address",
                           "typeString": "address"
                         }
                       },
                       {
-                        "id": 3398,
+                        "id": 2472,
                         "name": "data",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 3386,
-                        "src": "921:4:23",
+                        "referencedDeclaration": 2460,
+                        "src": "921:4:15",
                         "typeDescriptions": {
                           "typeIdentifier": "t_bytes_memory_ptr",
                           "typeString": "bytes memory"
@@ -500,33 +442,33 @@
                           }
                         ],
                         "expression": {
-                          "id": 3391,
+                          "id": 2465,
                           "name": "proxy",
                           "nodeType": "Identifier",
                           "overloadedDeclarations": [],
-                          "referencedDeclaration": 3382,
-                          "src": "864:5:23",
+                          "referencedDeclaration": 2456,
+                          "src": "864:5:15",
                           "typeDescriptions": {
-                            "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$3368",
+                            "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$2442",
                             "typeString": "contract ITransparentUpgradeableProxy"
                           }
                         },
-                        "id": 3393,
+                        "id": 2467,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
                         "lValueRequested": false,
-                        "memberLocation": "870:16:23",
+                        "memberLocation": "870:16:15",
                         "memberName": "upgradeToAndCall",
                         "nodeType": "MemberAccess",
-                        "referencedDeclaration": 3367,
-                        "src": "864:22:23",
+                        "referencedDeclaration": 2441,
+                        "src": "864:22:15",
                         "typeDescriptions": {
                           "typeIdentifier": "t_function_external_payable$_t_address_$_t_bytes_memory_ptr_$returns$__$",
                           "typeString": "function (address,bytes memory) payable external"
                         }
                       },
-                      "id": 3396,
+                      "id": 2470,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
@@ -538,39 +480,39 @@
                       "options": [
                         {
                           "expression": {
-                            "id": 3394,
+                            "id": 2468,
                             "name": "msg",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
                             "referencedDeclaration": 4294967281,
-                            "src": "894:3:23",
+                            "src": "894:3:15",
                             "typeDescriptions": {
                               "typeIdentifier": "t_magic_message",
                               "typeString": "msg"
                             }
                           },
-                          "id": 3395,
+                          "id": 2469,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
                           "lValueRequested": false,
-                          "memberLocation": "898:5:23",
+                          "memberLocation": "898:5:15",
                           "memberName": "value",
                           "nodeType": "MemberAccess",
-                          "src": "894:9:23",
+                          "src": "894:9:15",
                           "typeDescriptions": {
                             "typeIdentifier": "t_uint256",
                             "typeString": "uint256"
                           }
                         }
                       ],
-                      "src": "864:40:23",
+                      "src": "864:40:15",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_external_payable$_t_address_$_t_bytes_memory_ptr_$returns$__$value",
                         "typeString": "function (address,bytes memory) payable external"
                       }
                     },
-                    "id": 3399,
+                    "id": 2473,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -579,80 +521,80 @@
                     "nameLocations": [],
                     "names": [],
                     "nodeType": "FunctionCall",
-                    "src": "864:62:23",
+                    "src": "864:62:15",
                     "tryCall": false,
                     "typeDescriptions": {
                       "typeIdentifier": "t_tuple$__$",
                       "typeString": "tuple()"
                     }
                   },
-                  "id": 3400,
+                  "id": 2474,
                   "nodeType": "ExpressionStatement",
-                  "src": "864:62:23"
+                  "src": "864:62:15"
                 }
               ]
             },
             "functionSelector": "9623609d",
-            "id": 3402,
+            "id": 2476,
             "implemented": true,
             "kind": "function",
             "modifiers": [
               {
-                "id": 3389,
+                "id": 2463,
                 "kind": "modifierInvocation",
                 "modifierName": {
-                  "id": 3388,
+                  "id": 2462,
                   "name": "onlyOwner",
                   "nameLocations": [
-                    "844:9:23"
+                    "844:9:15"
                   ],
                   "nodeType": "IdentifierPath",
                   "referencedDeclaration": 1531,
-                  "src": "844:9:23"
+                  "src": "844:9:15"
                 },
                 "nodeType": "ModifierInvocation",
-                "src": "844:9:23"
+                "src": "844:9:15"
               }
             ],
             "name": "upgradeAndCall",
-            "nameLocation": "697:14:23",
+            "nameLocation": "697:14:15",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 3387,
+              "id": 2461,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 3382,
+                  "id": 2456,
                   "mutability": "mutable",
                   "name": "proxy",
-                  "nameLocation": "750:5:23",
+                  "nameLocation": "750:5:15",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3402,
-                  "src": "721:34:23",
+                  "scope": 2476,
+                  "src": "721:34:15",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$3368",
+                    "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$2442",
                     "typeString": "contract ITransparentUpgradeableProxy"
                   },
                   "typeName": {
-                    "id": 3381,
+                    "id": 2455,
                     "nodeType": "UserDefinedTypeName",
                     "pathNode": {
-                      "id": 3380,
+                      "id": 2454,
                       "name": "ITransparentUpgradeableProxy",
                       "nameLocations": [
-                        "721:28:23"
+                        "721:28:15"
                       ],
                       "nodeType": "IdentifierPath",
-                      "referencedDeclaration": 3368,
-                      "src": "721:28:23"
+                      "referencedDeclaration": 2442,
+                      "src": "721:28:15"
                     },
-                    "referencedDeclaration": 3368,
-                    "src": "721:28:23",
+                    "referencedDeclaration": 2442,
+                    "src": "721:28:15",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$3368",
+                      "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$2442",
                       "typeString": "contract ITransparentUpgradeableProxy"
                     }
                   },
@@ -660,13 +602,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 3384,
+                  "id": 2458,
                   "mutability": "mutable",
                   "name": "implementation",
-                  "nameLocation": "773:14:23",
+                  "nameLocation": "773:14:15",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3402,
-                  "src": "765:22:23",
+                  "scope": 2476,
+                  "src": "765:22:15",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -674,10 +616,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 3383,
+                    "id": 2457,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "765:7:23",
+                    "src": "765:7:15",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -688,13 +630,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 3386,
+                  "id": 2460,
                   "mutability": "mutable",
                   "name": "data",
-                  "nameLocation": "810:4:23",
+                  "nameLocation": "810:4:15",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3402,
-                  "src": "797:17:23",
+                  "scope": 2476,
+                  "src": "797:17:15",
                   "stateVariable": false,
                   "storageLocation": "memory",
                   "typeDescriptions": {
@@ -702,10 +644,10 @@
                     "typeString": "bytes"
                   },
                   "typeName": {
-                    "id": 3385,
+                    "id": 2459,
                     "name": "bytes",
                     "nodeType": "ElementaryTypeName",
-                    "src": "797:5:23",
+                    "src": "797:5:15",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bytes_storage_ptr",
                       "typeString": "bytes"
@@ -714,77 +656,77 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "711:109:23"
+              "src": "711:109:15"
             },
             "returnParameters": {
-              "id": 3390,
+              "id": 2464,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "854:0:23"
+              "src": "854:0:15"
             },
-            "scope": 3411,
-            "src": "688:245:23",
+            "scope": 2485,
+            "src": "688:245:15",
             "stateMutability": "payable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "body": {
-              "id": 3409,
+              "id": 2483,
               "nodeType": "Block",
-              "src": "1049:69:23",
+              "src": "1049:69:15",
               "statements": [
                 {
                   "expression": {
                     "hexValue": "5361666550726f787941646d696e2076312e302e3020284f70656e5a657070656c696e2076352e342e3029",
-                    "id": 3407,
+                    "id": 2481,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": true,
                     "kind": "string",
                     "lValueRequested": false,
                     "nodeType": "Literal",
-                    "src": "1066:45:23",
+                    "src": "1066:45:15",
                     "typeDescriptions": {
                       "typeIdentifier": "t_stringliteral_6ff0b25e1da1236ccc396c8765c9d21dd14ac0a9fe5b2c13492ce48575d8979f",
                       "typeString": "literal_string \"SafeProxyAdmin v1.0.0 (OpenZeppelin v5.4.0)\""
                     },
                     "value": "SafeProxyAdmin v1.0.0 (OpenZeppelin v5.4.0)"
                   },
-                  "functionReturnParameters": 3406,
-                  "id": 3408,
+                  "functionReturnParameters": 2480,
+                  "id": 2482,
                   "nodeType": "Return",
-                  "src": "1059:52:23"
+                  "src": "1059:52:15"
                 }
               ]
             },
             "functionSelector": "54fd4d50",
-            "id": 3410,
+            "id": 2484,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "version",
-            "nameLocation": "1001:7:23",
+            "nameLocation": "1001:7:15",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 3403,
+              "id": 2477,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "1008:2:23"
+              "src": "1008:2:15"
             },
             "returnParameters": {
-              "id": 3406,
+              "id": 2480,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 3405,
+                  "id": 2479,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3410,
-                  "src": "1034:13:23",
+                  "scope": 2484,
+                  "src": "1034:13:15",
                   "stateVariable": false,
                   "storageLocation": "memory",
                   "typeDescriptions": {
@@ -792,10 +734,10 @@
                     "typeString": "string"
                   },
                   "typeName": {
-                    "id": 3404,
+                    "id": 2478,
                     "name": "string",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1034:6:23",
+                    "src": "1034:6:15",
                     "typeDescriptions": {
                       "typeIdentifier": "t_string_storage_ptr",
                       "typeString": "string"
@@ -804,17 +746,17 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1033:15:23"
+              "src": "1033:15:15"
             },
-            "scope": 3411,
-            "src": "992:126:23",
+            "scope": 2485,
+            "src": "992:126:15",
             "stateMutability": "pure",
             "virtual": false,
             "visibility": "external"
           }
         ],
-        "scope": 3412,
-        "src": "425:695:23",
+        "scope": 2486,
+        "src": "425:695:15",
         "usedErrors": [
           1486,
           1491
@@ -824,33 +766,33 @@
         ]
       }
     ],
-    "src": "32:1089:23"
+    "src": "32:1089:15"
   },
   "legacyAST": {
     "absolutePath": "contracts/ProxyAdmin.sol",
     "exportedSymbols": {
       "Context": [
-        2550
+        1912
       ],
       "IERC1967": [
         1641
       ],
       "ITransparentUpgradeableProxy": [
-        3368
+        2442
       ],
       "Ownable": [
         1620
       ],
       "ProxyAdmin": [
-        3411
+        2485
       ]
     },
-    "id": 3412,
+    "id": 2486,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 3355,
+        "id": 2429,
         "literals": [
           "solidity",
           "^",
@@ -858,29 +800,29 @@
           ".22"
         ],
         "nodeType": "PragmaDirective",
-        "src": "32:24:23"
+        "src": "32:24:15"
       },
       {
         "absolutePath": "@openzeppelin/contracts/access/Ownable.sol",
         "file": "@openzeppelin/contracts/access/Ownable.sol",
-        "id": 3356,
+        "id": 2430,
         "nameLocation": "-1:-1:-1",
         "nodeType": "ImportDirective",
-        "scope": 3412,
+        "scope": 2486,
         "sourceUnit": 1621,
-        "src": "58:52:23",
+        "src": "58:52:15",
         "symbolAliases": [],
         "unitAlias": ""
       },
       {
         "absolutePath": "@openzeppelin/contracts/interfaces/IERC1967.sol",
         "file": "@openzeppelin/contracts/interfaces/IERC1967.sol",
-        "id": 3357,
+        "id": 2431,
         "nameLocation": "-1:-1:-1",
         "nodeType": "ImportDirective",
-        "scope": 3412,
+        "scope": 2486,
         "sourceUnit": 1642,
-        "src": "111:57:23",
+        "src": "111:57:15",
         "symbolAliases": [],
         "unitAlias": ""
       },
@@ -889,61 +831,61 @@
         "baseContracts": [
           {
             "baseName": {
-              "id": 3359,
+              "id": 2433,
               "name": "IERC1967",
               "nameLocations": [
-                "338:8:23"
+                "338:8:15"
               ],
               "nodeType": "IdentifierPath",
               "referencedDeclaration": 1641,
-              "src": "338:8:23"
+              "src": "338:8:15"
             },
-            "id": 3360,
+            "id": 2434,
             "nodeType": "InheritanceSpecifier",
-            "src": "338:8:23"
+            "src": "338:8:15"
           }
         ],
         "canonicalName": "ITransparentUpgradeableProxy",
         "contractDependencies": [],
         "contractKind": "interface",
         "documentation": {
-          "id": 3358,
+          "id": 2432,
           "nodeType": "StructuredDocumentation",
-          "src": "170:125:23",
+          "src": "170:125:15",
           "text": " @title ProxyAdmin\n @dev based on OpenZeppelin ProxyAdmin v5.4.0\n/**\n @dev ITransparentUpgradeableProxy 接口"
         },
         "fullyImplemented": false,
-        "id": 3368,
+        "id": 2442,
         "linearizedBaseContracts": [
-          3368,
+          2442,
           1641
         ],
         "name": "ITransparentUpgradeableProxy",
-        "nameLocation": "306:28:23",
+        "nameLocation": "306:28:15",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "functionSelector": "4f1ef286",
-            "id": 3367,
+            "id": 2441,
             "implemented": false,
             "kind": "function",
             "modifiers": [],
             "name": "upgradeToAndCall",
-            "nameLocation": "362:16:23",
+            "nameLocation": "362:16:15",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 3365,
+              "id": 2439,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 3362,
+                  "id": 2436,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3367,
-                  "src": "379:7:23",
+                  "scope": 2441,
+                  "src": "379:7:15",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -951,10 +893,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 3361,
+                    "id": 2435,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "379:7:23",
+                    "src": "379:7:15",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -965,13 +907,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 3364,
+                  "id": 2438,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3367,
-                  "src": "388:14:23",
+                  "scope": 2441,
+                  "src": "388:14:15",
                   "stateVariable": false,
                   "storageLocation": "calldata",
                   "typeDescriptions": {
@@ -979,10 +921,10 @@
                     "typeString": "bytes"
                   },
                   "typeName": {
-                    "id": 3363,
+                    "id": 2437,
                     "name": "bytes",
                     "nodeType": "ElementaryTypeName",
-                    "src": "388:5:23",
+                    "src": "388:5:15",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bytes_storage_ptr",
                       "typeString": "bytes"
@@ -991,23 +933,23 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "378:25:23"
+              "src": "378:25:15"
             },
             "returnParameters": {
-              "id": 3366,
+              "id": 2440,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "420:0:23"
+              "src": "420:0:15"
             },
-            "scope": 3368,
-            "src": "353:68:23",
+            "scope": 2442,
+            "src": "353:68:15",
             "stateMutability": "payable",
             "virtual": false,
             "visibility": "external"
           }
         ],
-        "scope": 3412,
-        "src": "296:127:23",
+        "scope": 2486,
+        "src": "296:127:15",
         "usedErrors": [],
         "usedEvents": [
           1628,
@@ -1020,92 +962,92 @@
         "baseContracts": [
           {
             "baseName": {
-              "id": 3369,
+              "id": 2443,
               "name": "Ownable",
               "nameLocations": [
-                "448:7:23"
+                "448:7:15"
               ],
               "nodeType": "IdentifierPath",
               "referencedDeclaration": 1620,
-              "src": "448:7:23"
+              "src": "448:7:15"
             },
-            "id": 3370,
+            "id": 2444,
             "nodeType": "InheritanceSpecifier",
-            "src": "448:7:23"
+            "src": "448:7:15"
           }
         ],
         "canonicalName": "ProxyAdmin",
         "contractDependencies": [],
         "contractKind": "contract",
         "fullyImplemented": true,
-        "id": 3411,
+        "id": 2485,
         "linearizedBaseContracts": [
-          3411,
+          2485,
           1620,
-          2550
+          1912
         ],
         "name": "ProxyAdmin",
-        "nameLocation": "434:10:23",
+        "nameLocation": "434:10:15",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "body": {
-              "id": 3378,
+              "id": 2452,
               "nodeType": "Block",
-              "src": "574:2:23",
+              "src": "574:2:15",
               "statements": []
             },
-            "id": 3379,
+            "id": 2453,
             "implemented": true,
             "kind": "constructor",
             "modifiers": [
               {
                 "arguments": [
                   {
-                    "id": 3375,
+                    "id": 2449,
                     "name": "initialOwner",
                     "nodeType": "Identifier",
                     "overloadedDeclarations": [],
-                    "referencedDeclaration": 3372,
-                    "src": "560:12:23",
+                    "referencedDeclaration": 2446,
+                    "src": "560:12:15",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
                       "typeString": "address"
                     }
                   }
                 ],
-                "id": 3376,
+                "id": 2450,
                 "kind": "baseConstructorSpecifier",
                 "modifierName": {
-                  "id": 3374,
+                  "id": 2448,
                   "name": "Ownable",
                   "nameLocations": [
-                    "552:7:23"
+                    "552:7:15"
                   ],
                   "nodeType": "IdentifierPath",
                   "referencedDeclaration": 1620,
-                  "src": "552:7:23"
+                  "src": "552:7:15"
                 },
                 "nodeType": "ModifierInvocation",
-                "src": "552:21:23"
+                "src": "552:21:15"
               }
             ],
             "name": "",
             "nameLocation": "-1:-1:-1",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 3373,
+              "id": 2447,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 3372,
+                  "id": 2446,
                   "mutability": "mutable",
                   "name": "initialOwner",
-                  "nameLocation": "538:12:23",
+                  "nameLocation": "538:12:15",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3379,
-                  "src": "530:20:23",
+                  "scope": 2453,
+                  "src": "530:20:15",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1113,10 +1055,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 3371,
+                    "id": 2445,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "530:7:23",
+                    "src": "530:7:15",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1126,48 +1068,48 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "529:22:23"
+              "src": "529:22:15"
             },
             "returnParameters": {
-              "id": 3377,
+              "id": 2451,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "574:0:23"
+              "src": "574:0:15"
             },
-            "scope": 3411,
-            "src": "518:58:23",
+            "scope": 2485,
+            "src": "518:58:15",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "public"
           },
           {
             "body": {
-              "id": 3401,
+              "id": 2475,
               "nodeType": "Block",
-              "src": "854:79:23",
+              "src": "854:79:15",
               "statements": [
                 {
                   "expression": {
                     "arguments": [
                       {
-                        "id": 3397,
+                        "id": 2471,
                         "name": "implementation",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 3384,
-                        "src": "905:14:23",
+                        "referencedDeclaration": 2458,
+                        "src": "905:14:15",
                         "typeDescriptions": {
                           "typeIdentifier": "t_address",
                           "typeString": "address"
                         }
                       },
                       {
-                        "id": 3398,
+                        "id": 2472,
                         "name": "data",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 3386,
-                        "src": "921:4:23",
+                        "referencedDeclaration": 2460,
+                        "src": "921:4:15",
                         "typeDescriptions": {
                           "typeIdentifier": "t_bytes_memory_ptr",
                           "typeString": "bytes memory"
@@ -1197,33 +1139,33 @@
                           }
                         ],
                         "expression": {
-                          "id": 3391,
+                          "id": 2465,
                           "name": "proxy",
                           "nodeType": "Identifier",
                           "overloadedDeclarations": [],
-                          "referencedDeclaration": 3382,
-                          "src": "864:5:23",
+                          "referencedDeclaration": 2456,
+                          "src": "864:5:15",
                           "typeDescriptions": {
-                            "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$3368",
+                            "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$2442",
                             "typeString": "contract ITransparentUpgradeableProxy"
                           }
                         },
-                        "id": 3393,
+                        "id": 2467,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
                         "lValueRequested": false,
-                        "memberLocation": "870:16:23",
+                        "memberLocation": "870:16:15",
                         "memberName": "upgradeToAndCall",
                         "nodeType": "MemberAccess",
-                        "referencedDeclaration": 3367,
-                        "src": "864:22:23",
+                        "referencedDeclaration": 2441,
+                        "src": "864:22:15",
                         "typeDescriptions": {
                           "typeIdentifier": "t_function_external_payable$_t_address_$_t_bytes_memory_ptr_$returns$__$",
                           "typeString": "function (address,bytes memory) payable external"
                         }
                       },
-                      "id": 3396,
+                      "id": 2470,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
@@ -1235,39 +1177,39 @@
                       "options": [
                         {
                           "expression": {
-                            "id": 3394,
+                            "id": 2468,
                             "name": "msg",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
                             "referencedDeclaration": 4294967281,
-                            "src": "894:3:23",
+                            "src": "894:3:15",
                             "typeDescriptions": {
                               "typeIdentifier": "t_magic_message",
                               "typeString": "msg"
                             }
                           },
-                          "id": 3395,
+                          "id": 2469,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
                           "lValueRequested": false,
-                          "memberLocation": "898:5:23",
+                          "memberLocation": "898:5:15",
                           "memberName": "value",
                           "nodeType": "MemberAccess",
-                          "src": "894:9:23",
+                          "src": "894:9:15",
                           "typeDescriptions": {
                             "typeIdentifier": "t_uint256",
                             "typeString": "uint256"
                           }
                         }
                       ],
-                      "src": "864:40:23",
+                      "src": "864:40:15",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_external_payable$_t_address_$_t_bytes_memory_ptr_$returns$__$value",
                         "typeString": "function (address,bytes memory) payable external"
                       }
                     },
-                    "id": 3399,
+                    "id": 2473,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -1276,80 +1218,80 @@
                     "nameLocations": [],
                     "names": [],
                     "nodeType": "FunctionCall",
-                    "src": "864:62:23",
+                    "src": "864:62:15",
                     "tryCall": false,
                     "typeDescriptions": {
                       "typeIdentifier": "t_tuple$__$",
                       "typeString": "tuple()"
                     }
                   },
-                  "id": 3400,
+                  "id": 2474,
                   "nodeType": "ExpressionStatement",
-                  "src": "864:62:23"
+                  "src": "864:62:15"
                 }
               ]
             },
             "functionSelector": "9623609d",
-            "id": 3402,
+            "id": 2476,
             "implemented": true,
             "kind": "function",
             "modifiers": [
               {
-                "id": 3389,
+                "id": 2463,
                 "kind": "modifierInvocation",
                 "modifierName": {
-                  "id": 3388,
+                  "id": 2462,
                   "name": "onlyOwner",
                   "nameLocations": [
-                    "844:9:23"
+                    "844:9:15"
                   ],
                   "nodeType": "IdentifierPath",
                   "referencedDeclaration": 1531,
-                  "src": "844:9:23"
+                  "src": "844:9:15"
                 },
                 "nodeType": "ModifierInvocation",
-                "src": "844:9:23"
+                "src": "844:9:15"
               }
             ],
             "name": "upgradeAndCall",
-            "nameLocation": "697:14:23",
+            "nameLocation": "697:14:15",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 3387,
+              "id": 2461,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 3382,
+                  "id": 2456,
                   "mutability": "mutable",
                   "name": "proxy",
-                  "nameLocation": "750:5:23",
+                  "nameLocation": "750:5:15",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3402,
-                  "src": "721:34:23",
+                  "scope": 2476,
+                  "src": "721:34:15",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
-                    "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$3368",
+                    "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$2442",
                     "typeString": "contract ITransparentUpgradeableProxy"
                   },
                   "typeName": {
-                    "id": 3381,
+                    "id": 2455,
                     "nodeType": "UserDefinedTypeName",
                     "pathNode": {
-                      "id": 3380,
+                      "id": 2454,
                       "name": "ITransparentUpgradeableProxy",
                       "nameLocations": [
-                        "721:28:23"
+                        "721:28:15"
                       ],
                       "nodeType": "IdentifierPath",
-                      "referencedDeclaration": 3368,
-                      "src": "721:28:23"
+                      "referencedDeclaration": 2442,
+                      "src": "721:28:15"
                     },
-                    "referencedDeclaration": 3368,
-                    "src": "721:28:23",
+                    "referencedDeclaration": 2442,
+                    "src": "721:28:15",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$3368",
+                      "typeIdentifier": "t_contract$_ITransparentUpgradeableProxy_$2442",
                       "typeString": "contract ITransparentUpgradeableProxy"
                     }
                   },
@@ -1357,13 +1299,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 3384,
+                  "id": 2458,
                   "mutability": "mutable",
                   "name": "implementation",
-                  "nameLocation": "773:14:23",
+                  "nameLocation": "773:14:15",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3402,
-                  "src": "765:22:23",
+                  "scope": 2476,
+                  "src": "765:22:15",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1371,10 +1313,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 3383,
+                    "id": 2457,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "765:7:23",
+                    "src": "765:7:15",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1385,13 +1327,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 3386,
+                  "id": 2460,
                   "mutability": "mutable",
                   "name": "data",
-                  "nameLocation": "810:4:23",
+                  "nameLocation": "810:4:15",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3402,
-                  "src": "797:17:23",
+                  "scope": 2476,
+                  "src": "797:17:15",
                   "stateVariable": false,
                   "storageLocation": "memory",
                   "typeDescriptions": {
@@ -1399,10 +1341,10 @@
                     "typeString": "bytes"
                   },
                   "typeName": {
-                    "id": 3385,
+                    "id": 2459,
                     "name": "bytes",
                     "nodeType": "ElementaryTypeName",
-                    "src": "797:5:23",
+                    "src": "797:5:15",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bytes_storage_ptr",
                       "typeString": "bytes"
@@ -1411,77 +1353,77 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "711:109:23"
+              "src": "711:109:15"
             },
             "returnParameters": {
-              "id": 3390,
+              "id": 2464,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "854:0:23"
+              "src": "854:0:15"
             },
-            "scope": 3411,
-            "src": "688:245:23",
+            "scope": 2485,
+            "src": "688:245:15",
             "stateMutability": "payable",
             "virtual": true,
             "visibility": "public"
           },
           {
             "body": {
-              "id": 3409,
+              "id": 2483,
               "nodeType": "Block",
-              "src": "1049:69:23",
+              "src": "1049:69:15",
               "statements": [
                 {
                   "expression": {
                     "hexValue": "5361666550726f787941646d696e2076312e302e3020284f70656e5a657070656c696e2076352e342e3029",
-                    "id": 3407,
+                    "id": 2481,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": true,
                     "kind": "string",
                     "lValueRequested": false,
                     "nodeType": "Literal",
-                    "src": "1066:45:23",
+                    "src": "1066:45:15",
                     "typeDescriptions": {
                       "typeIdentifier": "t_stringliteral_6ff0b25e1da1236ccc396c8765c9d21dd14ac0a9fe5b2c13492ce48575d8979f",
                       "typeString": "literal_string \"SafeProxyAdmin v1.0.0 (OpenZeppelin v5.4.0)\""
                     },
                     "value": "SafeProxyAdmin v1.0.0 (OpenZeppelin v5.4.0)"
                   },
-                  "functionReturnParameters": 3406,
-                  "id": 3408,
+                  "functionReturnParameters": 2480,
+                  "id": 2482,
                   "nodeType": "Return",
-                  "src": "1059:52:23"
+                  "src": "1059:52:15"
                 }
               ]
             },
             "functionSelector": "54fd4d50",
-            "id": 3410,
+            "id": 2484,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "version",
-            "nameLocation": "1001:7:23",
+            "nameLocation": "1001:7:15",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 3403,
+              "id": 2477,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "1008:2:23"
+              "src": "1008:2:15"
             },
             "returnParameters": {
-              "id": 3406,
+              "id": 2480,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 3405,
+                  "id": 2479,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 3410,
-                  "src": "1034:13:23",
+                  "scope": 2484,
+                  "src": "1034:13:15",
                   "stateVariable": false,
                   "storageLocation": "memory",
                   "typeDescriptions": {
@@ -1489,10 +1431,10 @@
                     "typeString": "string"
                   },
                   "typeName": {
-                    "id": 3404,
+                    "id": 2478,
                     "name": "string",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1034:6:23",
+                    "src": "1034:6:15",
                     "typeDescriptions": {
                       "typeIdentifier": "t_string_storage_ptr",
                       "typeString": "string"
@@ -1501,17 +1443,17 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1033:15:23"
+              "src": "1033:15:15"
             },
-            "scope": 3411,
-            "src": "992:126:23",
+            "scope": 2485,
+            "src": "992:126:15",
             "stateMutability": "pure",
             "virtual": false,
             "visibility": "external"
           }
         ],
-        "scope": 3412,
-        "src": "425:695:23",
+        "scope": 2486,
+        "src": "425:695:15",
         "usedErrors": [
           1486,
           1491
@@ -1521,7 +1463,7 @@
         ]
       }
     ],
-    "src": "32:1089:23"
+    "src": "32:1089:15"
   },
   "compiler": {
     "name": "solc",
@@ -1529,5 +1471,5 @@
   },
   "networks": {},
   "schemaVersion": "2.0.1",
-  "updatedAt": "2025-12-16T08:05:51.327Z"
+  "updatedAt": "2025-12-22T11:32:55.431Z"
 }
